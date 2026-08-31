@@ -41,6 +41,10 @@ const clipTitles = {
     '071': 'Divine Mercy Chaplet: mercy response',
     '080': 'Divine Mercy Chaplet: Holy God prayer',
     '090': 'Divine Mercy Chaplet: Jesus, I trust in You',
+    '100': 'Rosary of Peace: for the victory of Mary',
+    '110': 'Rosary of Peace: for the defeat of Satan',
+    '120': 'Rosary of Peace: for the triumph of the Immaculate Heart of Mary',
+    '130': 'Rosary of Peace: Queen of Peace, pray for us',
     mT1: 'Joyful Mysteries set title',
     mT2: 'Luminous Mysteries set title',
     mT3: 'Sorrowful Mysteries set title',
@@ -61,6 +65,10 @@ const clipTitles = {
     '071': 'Koronka do Miłosierdzia Bożego: odpowiedź o miłosierdzie',
     '080': 'Koronka do Miłosierdzia Bożego: Święty Boże',
     '090': 'Koronka do Miłosierdzia Bożego: Jezu, ufam Tobie',
+    '100': 'Różaniec Pokoju: w intencji zwycięstwa Maryi',
+    '110': 'Różaniec Pokoju: o pokonanie Szatana',
+    '120': 'Różaniec Pokoju: za triumf Niepokalanego Serca Maryi',
+    '130': 'Różaniec Pokoju: Królowo Pokoju, módl się za nami',
     mT1: 'Tytuł tajemnic radosnych',
     mT2: 'Tytuł tajemnic światła',
     mT3: 'Tytuł tajemnic bolesnych',
@@ -81,6 +89,10 @@ const clipTitles = {
     '071': 'Barmherzigkeitsrosenkranz: Erbarme dich unser',
     '080': 'Barmherzigkeitsrosenkranz: Heiliger Gott',
     '090': 'Barmherzigkeitsrosenkranz: Jesus, ich vertraue auf dich',
+    '100': 'Rosenkranz des Friedens: für den Sieg Mariens',
+    '110': 'Rosenkranz des Friedens: für die Niederlage Satans',
+    '120': 'Rosenkranz des Friedens: für den Triumph des Unbefleckten Herzens Mariens',
+    '130': 'Rosenkranz des Friedens: Königin des Friedens, bitte für uns',
     mT1: 'Titel der freudenreichen Geheimnisse',
     mT2: 'Titel der lichtreichen Geheimnisse',
     mT3: 'Titel der schmerzhaften Geheimnisse',
@@ -101,6 +113,10 @@ const clipTitles = {
     '071': 'Coronilla de la Divina Misericordia: respuesta de misericordia',
     '080': 'Coronilla de la Divina Misericordia: Santo Dios',
     '090': 'Coronilla de la Divina Misericordia: Jesús, en ti confío',
+    '100': 'Rosario de la Paz: por la victoria de María',
+    '110': 'Rosario de la Paz: por la derrota de Satanás',
+    '120': 'Rosario de la Paz: por el triunfo del Inmaculado Corazón de María',
+    '130': 'Rosario de la Paz: Reina de la Paz, ruega por nosotros',
     mT1: 'Título de los misterios gozosos',
     mT2: 'Título de los misterios luminosos',
     mT3: 'Título de los misterios dolorosos',
@@ -121,6 +137,10 @@ const clipTitles = {
     '071': 'Chapelet de la Divine Miséricorde : réponse de miséricorde',
     '080': 'Chapelet de la Divine Miséricorde : Dieu Saint',
     '090': "Chapelet de la Divine Miséricorde : Jésus, j'ai confiance en toi",
+    '100': 'Rosaire de la Paix : pour la victoire de Marie',
+    '110': 'Rosaire de la Paix : pour la défaite de Satan',
+    '120': 'Rosaire de la Paix : pour le triomphe du Cœur Immaculé de Marie',
+    '130': 'Rosaire de la Paix : Reine de la paix, priez pour nous',
     mT1: 'Titre des mystères joyeux',
     mT2: 'Titre des mystères lumineux',
     mT3: 'Titre des mystères douloureux',
@@ -141,6 +161,10 @@ const clipTitles = {
     '071': 'Coroncina della Divina Misericordia: risposta di misericordia',
     '080': 'Coroncina della Divina Misericordia: Santo Dio',
     '090': 'Coroncina della Divina Misericordia: Gesù, confido in Te',
+    '100': 'Rosario della Pace: per la vittoria di Maria',
+    '110': 'Rosario della Pace: per la sconfitta di Satana',
+    '120': 'Rosario della Pace: per il trionfo del Cuore Immacolato di Maria',
+    '130': 'Rosario della Pace: Regina della pace, prega per noi',
     mT1: 'Titolo dei misteri gaudiosi',
     mT2: 'Titolo dei misteri luminosi',
     mT3: 'Titolo dei misteri dolorosi',
@@ -161,6 +185,10 @@ const clipTitles = {
     '071': 'Terço da Divina Misericórdia: resposta de misericórdia',
     '080': 'Terço da Divina Misericórdia: Deus Santo',
     '090': 'Terço da Divina Misericórdia: Jesus, eu confio em vós',
+    '100': 'Rosário da Paz: pela vitória de Maria',
+    '110': 'Rosário da Paz: pela derrota de Satanás',
+    '120': 'Rosário da Paz: pelo triunfo do Imaculado Coração de Maria',
+    '130': 'Rosário da Paz: Rainha da paz, rogai por nós',
     mT1: 'Título dos mistérios gozosos',
     mT2: 'Título dos mistérios luminosos',
     mT3: 'Título dos mistérios dolorosos',
@@ -181,6 +209,10 @@ const clipTitles = {
     '071': 'Corona Divinae Misericordiae: responsum misericordiae',
     '080': 'Corona Divinae Misericordiae: Sanctus Deus',
     '090': 'Corona Divinae Misericordiae: Iesu, confido in Te',
+    '100': 'Rosarium Pacis: pro victoria Mariae',
+    '110': 'Rosarium Pacis: ad Satanam devincendum',
+    '120': 'Rosarium Pacis: pro triumpho Immaculati Cordis Mariae',
+    '130': 'Rosarium Pacis: Regina pacis, ora pro nobis',
     mT1: 'Titulus mysteriorum gaudiosorum',
     mT2: 'Titulus mysteriorum luminosorum',
     mT3: 'Titulus mysteriorum dolorosorum',
@@ -244,48 +276,56 @@ const clipGroups = {
   en: {
     rosary: 'Rosary prayers',
     chaplet: 'Divine Mercy Chaplet',
+    peace: 'Rosary of Peace',
     setTitles: 'Mystery set titles',
     mysteryTitles: 'Mystery titles'
   },
   pl: {
     rosary: 'Modlitwy różańcowe',
     chaplet: 'Koronka do Miłosierdzia Bożego',
+    peace: 'Różaniec Pokoju',
     setTitles: 'Tytuły zestawów tajemnic',
     mysteryTitles: 'Tytuły tajemnic'
   },
   de: {
     rosary: 'Rosenkranzgebete',
     chaplet: 'Barmherzigkeitsrosenkranz',
+    peace: 'Rosenkranz des Friedens',
     setTitles: 'Titel der Geheimnisreihen',
     mysteryTitles: 'Titel der Geheimnisse'
   },
   es: {
     rosary: 'Oraciones del rosario',
     chaplet: 'Coronilla de la Divina Misericordia',
+    peace: 'Rosario de la Paz',
     setTitles: 'Títulos de grupos de misterios',
     mysteryTitles: 'Títulos de misterios'
   },
   fr: {
     rosary: 'Prières du chapelet',
     chaplet: 'Chapelet de la Divine Miséricorde',
+    peace: 'Rosaire de la Paix',
     setTitles: 'Titres des séries de mystères',
     mysteryTitles: 'Titres des mystères'
   },
   it: {
     rosary: 'Preghiere del rosario',
     chaplet: 'Coroncina della Divina Misericordia',
+    peace: 'Rosario della Pace',
     setTitles: 'Titoli delle serie di misteri',
     mysteryTitles: 'Titoli dei misteri'
   },
   pt: {
     rosary: 'Orações do rosário',
     chaplet: 'Terço da Divina Misericórdia',
+    peace: 'Rosário da Paz',
     setTitles: 'Títulos dos conjuntos de mistérios',
     mysteryTitles: 'Títulos dos mistérios'
   },
   la: {
     rosary: 'Preces Rosarii',
     chaplet: 'Corona Divinae Misericordiae',
+    peace: 'Rosarium Pacis',
     setTitles: 'Tituli ordinum mysteriorum',
     mysteryTitles: 'Tituli mysteriorum'
   }
@@ -437,6 +477,7 @@ function getClipTitle(id, languageCode) {
 function getClipGroup(id, languageCode) {
   const groups = clipGroups[languageCode] || clipGroups.en;
   if (/^\d/.test(id) && Number(id) < 60) return groups.rosary;
+  if (['100', '110', '120', '130'].includes(id)) return groups.peace;
   if (/^\d/.test(id)) return groups.chaplet;
   if (/^mT/.test(id)) return groups.setTitles;
   return groups.mysteryTitles;
