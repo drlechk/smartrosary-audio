@@ -53,12 +53,21 @@ inspected and reused for another cleanup pass without calling Chatterbox again.
 | `071.mp3` | Divine Mercy Chaplet: have mercy response | `basic-prayer-texts.json`, key `071` |
 | `080.mp3` | Divine Mercy Chaplet: Holy God prayer | `basic-prayer-texts.json`, key `080` |
 | `090.mp3` | Divine Mercy Chaplet: Jesus, I trust in You, repeated three times | `basic-prayer-texts.json`, key `090` |
+| `100.mp3` | Rosary of Peace: intention for Mary's victory | `basic-prayer-texts.json`, key `100` |
+| `110.mp3` | Rosary of Peace: intention for Satan's defeat | `basic-prayer-texts.json`, key `110` |
+| `120.mp3` | Rosary of Peace: intention for the triumph of Mary's Immaculate Heart | `basic-prayer-texts.json`, key `120` |
+| `130.mp3` | Rosary of Peace: Queen of Peace invocation | `basic-prayer-texts.json`, key `130` |
 | `mT1.mp3` | Joyful Mysteries set title | `audio-languages/<language>.json`, key `mT1` |
 | `mT2.mp3` | Luminous Mysteries set title | `audio-languages/<language>.json`, key `mT2` |
 | `mT3.mp3` | Sorrowful Mysteries set title | `audio-languages/<language>.json`, key `mT3` |
 | `mT4.mp3` | Glorious Mysteries set title | `audio-languages/<language>.json`, key `mT4` |
 | `mT5.mp3` | Divine Mercy Chaplet title | `audio-languages/<language>.json`, key `mT5` |
 | `mXY.mp3` | Rosary mystery title, where `X` is mystery number `1`-`5` and `Y` is set `1` Joyful, `2` Luminous, `3` Sorrowful, or `4` Glorious | `audio-languages/<language>.json`, key `mXY`, with spoken prefixes from `mystery-prefix.json` |
+
+Rosary of Peace display dashes mark audio-file boundaries. The intention plays
+before the base prayer: groups 1–3 use `100.mp3`, groups 4–6 use `110.mp3`, and
+all three beads in group 7 use `120.mp3`. The final Queen of Peace invocation
+remains last, so the final bead plays `120.mp3`, `040.mp3`, then `130.mp3`.
 
 The `032.mp3` Sub tuum praesidium texts follow the Vatican News prayer pages
 for English, German, Spanish, French, Italian, and Portuguese; the Polish text

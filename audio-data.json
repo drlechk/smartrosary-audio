@@ -9,7 +9,7 @@
           "voice": "Florian Multilingual",
           "language": "polish",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -542,6 +542,42 @@
                 }
               ],
               "bytes": 19245
+            },
+            {
+              "id": "100",
+              "file": "pl-florian/100.mp3",
+              "title": "100",
+              "group": "Koronka do Miłosierdzia Bożego",
+              "text": "w intencji zwycięstwa Maryi.",
+              "sources": [],
+              "bytes": 7533
+            },
+            {
+              "id": "110",
+              "file": "pl-florian/110.mp3",
+              "title": "110",
+              "group": "Koronka do Miłosierdzia Bożego",
+              "text": "o pokonanie Szatana.",
+              "sources": [],
+              "bytes": 7245
+            },
+            {
+              "id": "120",
+              "file": "pl-florian/120.mp3",
+              "title": "120",
+              "group": "Koronka do Miłosierdzia Bożego",
+              "text": "za triumf Niepokalanego Serca Maryi.",
+              "sources": [],
+              "bytes": 8877
+            },
+            {
+              "id": "130",
+              "file": "pl-florian/130.mp3",
+              "title": "130",
+              "group": "Koronka do Miłosierdzia Bożego",
+              "text": "Królowo Pokoju, módl się za nami.",
+              "sources": [],
+              "bytes": 11565
             }
           ]
         },
@@ -550,7 +586,7 @@
           "voice": "Seraphina Multilingual",
           "language": "polish",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -1083,6 +1119,42 @@
                 }
               ],
               "bytes": 20781
+            },
+            {
+              "id": "100",
+              "file": "pl-seraphina/100.mp3",
+              "title": "100",
+              "group": "Koronka do Miłosierdzia Bożego",
+              "text": "w intencji zwycięstwa Maryi.",
+              "sources": [],
+              "bytes": 8109
+            },
+            {
+              "id": "110",
+              "file": "pl-seraphina/110.mp3",
+              "title": "110",
+              "group": "Koronka do Miłosierdzia Bożego",
+              "text": "o pokonanie Szatana.",
+              "sources": [],
+              "bytes": 7053
+            },
+            {
+              "id": "120",
+              "file": "pl-seraphina/120.mp3",
+              "title": "120",
+              "group": "Koronka do Miłosierdzia Bożego",
+              "text": "za triumf Niepokalanego Serca Maryi.",
+              "sources": [],
+              "bytes": 11853
+            },
+            {
+              "id": "130",
+              "file": "pl-seraphina/130.mp3",
+              "title": "130",
+              "group": "Koronka do Miłosierdzia Bożego",
+              "text": "Królowo Pokoju, módl się za nami.",
+              "sources": [],
+              "bytes": 10509
             }
           ]
         }
@@ -1097,7 +1169,7 @@
           "voice": "Florian Multilingual",
           "language": "english",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -1630,6 +1702,42 @@
                 }
               ],
               "bytes": 23181
+            },
+            {
+              "id": "100",
+              "file": "en-florian/100.mp3",
+              "title": "100",
+              "group": "Divine Mercy Chaplet",
+              "text": "for the victory of Mary.",
+              "sources": [],
+              "bytes": 6093
+            },
+            {
+              "id": "110",
+              "file": "en-florian/110.mp3",
+              "title": "110",
+              "group": "Divine Mercy Chaplet",
+              "text": "for the defeat of Satan.",
+              "sources": [],
+              "bytes": 6093
+            },
+            {
+              "id": "120",
+              "file": "en-florian/120.mp3",
+              "title": "120",
+              "group": "Divine Mercy Chaplet",
+              "text": "for the triumph of the Immaculate Heart of Mary.",
+              "sources": [],
+              "bytes": 11661
+            },
+            {
+              "id": "130",
+              "file": "en-florian/130.mp3",
+              "title": "130",
+              "group": "Divine Mercy Chaplet",
+              "text": "Queen of Peace, pray for us.",
+              "sources": [],
+              "bytes": 6765
             }
           ]
         },
@@ -1638,7 +1746,7 @@
           "voice": "Seraphina Multilingual",
           "language": "english",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -2171,6 +2279,42 @@
                 }
               ],
               "bytes": 23277
+            },
+            {
+              "id": "100",
+              "file": "en-seraphina/100.mp3",
+              "title": "100",
+              "group": "Divine Mercy Chaplet",
+              "text": "for the victory of Mary.",
+              "sources": [],
+              "bytes": 8301
+            },
+            {
+              "id": "110",
+              "file": "en-seraphina/110.mp3",
+              "title": "110",
+              "group": "Divine Mercy Chaplet",
+              "text": "for the defeat of Satan.",
+              "sources": [],
+              "bytes": 6765
+            },
+            {
+              "id": "120",
+              "file": "en-seraphina/120.mp3",
+              "title": "120",
+              "group": "Divine Mercy Chaplet",
+              "text": "for the triumph of the Immaculate Heart of Mary.",
+              "sources": [],
+              "bytes": 14349
+            },
+            {
+              "id": "130",
+              "file": "en-seraphina/130.mp3",
+              "title": "130",
+              "group": "Divine Mercy Chaplet",
+              "text": "Queen of Peace, pray for us.",
+              "sources": [],
+              "bytes": 7629
             }
           ]
         }
@@ -2185,7 +2329,7 @@
           "voice": "Florian Multilingual",
           "language": "german",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -2718,6 +2862,42 @@
                 }
               ],
               "bytes": 22509
+            },
+            {
+              "id": "100",
+              "file": "de-florian/100.mp3",
+              "title": "100",
+              "group": "Barmherzigkeitsrosenkranz",
+              "text": "für den Sieg Mariens.",
+              "sources": [],
+              "bytes": 6381
+            },
+            {
+              "id": "110",
+              "file": "de-florian/110.mp3",
+              "title": "110",
+              "group": "Barmherzigkeitsrosenkranz",
+              "text": "für die Niederlage Satans.",
+              "sources": [],
+              "bytes": 6573
+            },
+            {
+              "id": "120",
+              "file": "de-florian/120.mp3",
+              "title": "120",
+              "group": "Barmherzigkeitsrosenkranz",
+              "text": "für den Triumph des Unbefleckten Herzens Mariens.",
+              "sources": [],
+              "bytes": 11277
+            },
+            {
+              "id": "130",
+              "file": "de-florian/130.mp3",
+              "title": "130",
+              "group": "Barmherzigkeitsrosenkranz",
+              "text": "Königin des Friedens, bitte für uns.",
+              "sources": [],
+              "bytes": 9261
             }
           ]
         },
@@ -2726,7 +2906,7 @@
           "voice": "Seraphina Multilingual",
           "language": "german",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -3259,6 +3439,42 @@
                 }
               ],
               "bytes": 26733
+            },
+            {
+              "id": "100",
+              "file": "de-seraphina/100.mp3",
+              "title": "100",
+              "group": "Barmherzigkeitsrosenkranz",
+              "text": "für den Sieg Mariens.",
+              "sources": [],
+              "bytes": 6381
+            },
+            {
+              "id": "110",
+              "file": "de-seraphina/110.mp3",
+              "title": "110",
+              "group": "Barmherzigkeitsrosenkranz",
+              "text": "für die Niederlage Satans.",
+              "sources": [],
+              "bytes": 7917
+            },
+            {
+              "id": "120",
+              "file": "de-seraphina/120.mp3",
+              "title": "120",
+              "group": "Barmherzigkeitsrosenkranz",
+              "text": "für den Triumph des Unbefleckten Herzens Mariens.",
+              "sources": [],
+              "bytes": 12237
+            },
+            {
+              "id": "130",
+              "file": "de-seraphina/130.mp3",
+              "title": "130",
+              "group": "Barmherzigkeitsrosenkranz",
+              "text": "Königin des Friedens, bitte für uns.",
+              "sources": [],
+              "bytes": 10509
             }
           ]
         }
@@ -3273,7 +3489,7 @@
           "voice": "Florian Multilingual",
           "language": "french",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -3806,6 +4022,42 @@
                 }
               ],
               "bytes": 21837
+            },
+            {
+              "id": "100",
+              "file": "fr-florian/100.mp3",
+              "title": "100",
+              "group": "Chapelet de la Divine Miséricorde",
+              "text": "pour la victoire de Marie.",
+              "sources": [],
+              "bytes": 5229
+            },
+            {
+              "id": "110",
+              "file": "fr-florian/110.mp3",
+              "title": "110",
+              "group": "Chapelet de la Divine Miséricorde",
+              "text": "pour la défaite de Satan.",
+              "sources": [],
+              "bytes": 5517
+            },
+            {
+              "id": "120",
+              "file": "fr-florian/120.mp3",
+              "title": "120",
+              "group": "Chapelet de la Divine Miséricorde",
+              "text": "pour le triomphe du Cœur Immaculé de Marie.",
+              "sources": [],
+              "bytes": 9549
+            },
+            {
+              "id": "130",
+              "file": "fr-florian/130.mp3",
+              "title": "130",
+              "group": "Chapelet de la Divine Miséricorde",
+              "text": "Reine de la paix, priez pour nous.",
+              "sources": [],
+              "bytes": 7533
             }
           ]
         },
@@ -3814,7 +4066,7 @@
           "voice": "Seraphina Multilingual",
           "language": "french",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -4347,6 +4599,42 @@
                 }
               ],
               "bytes": 22605
+            },
+            {
+              "id": "100",
+              "file": "fr-seraphina/100.mp3",
+              "title": "100",
+              "group": "Chapelet de la Divine Miséricorde",
+              "text": "pour la victoire de Marie.",
+              "sources": [],
+              "bytes": 5805
+            },
+            {
+              "id": "110",
+              "file": "fr-seraphina/110.mp3",
+              "title": "110",
+              "group": "Chapelet de la Divine Miséricorde",
+              "text": "pour la défaite de Satan.",
+              "sources": [],
+              "bytes": 6573
+            },
+            {
+              "id": "120",
+              "file": "fr-seraphina/120.mp3",
+              "title": "120",
+              "group": "Chapelet de la Divine Miséricorde",
+              "text": "pour le triomphe du Cœur Immaculé de Marie.",
+              "sources": [],
+              "bytes": 10509
+            },
+            {
+              "id": "130",
+              "file": "fr-seraphina/130.mp3",
+              "title": "130",
+              "group": "Chapelet de la Divine Miséricorde",
+              "text": "Reine de la paix, priez pour nous.",
+              "sources": [],
+              "bytes": 9645
             }
           ]
         }
@@ -4361,7 +4649,7 @@
           "voice": "Florian Multilingual",
           "language": "spanish",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -4894,6 +5182,42 @@
                 }
               ],
               "bytes": 22893
+            },
+            {
+              "id": "100",
+              "file": "es-florian/100.mp3",
+              "title": "100",
+              "group": "Coronilla de la Divina Misericordia",
+              "text": "por la victoria de María.",
+              "sources": [],
+              "bytes": 10221
+            },
+            {
+              "id": "110",
+              "file": "es-florian/110.mp3",
+              "title": "110",
+              "group": "Coronilla de la Divina Misericordia",
+              "text": "por la derrota de Satanás.",
+              "sources": [],
+              "bytes": 5805
+            },
+            {
+              "id": "120",
+              "file": "es-florian/120.mp3",
+              "title": "120",
+              "group": "Coronilla de la Divina Misericordia",
+              "text": "por el triunfo del Inmaculado Corazón de María.",
+              "sources": [],
+              "bytes": 10317
+            },
+            {
+              "id": "130",
+              "file": "es-florian/130.mp3",
+              "title": "130",
+              "group": "Coronilla de la Divina Misericordia",
+              "text": "Reina de la Paz, ruega por nosotros.",
+              "sources": [],
+              "bytes": 10029
             }
           ]
         },
@@ -4902,7 +5226,7 @@
           "voice": "Seraphina Multilingual",
           "language": "spanish",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -5435,6 +5759,42 @@
                 }
               ],
               "bytes": 27117
+            },
+            {
+              "id": "100",
+              "file": "es-seraphina/100.mp3",
+              "title": "100",
+              "group": "Coronilla de la Divina Misericordia",
+              "text": "por la victoria de María.",
+              "sources": [],
+              "bytes": 6573
+            },
+            {
+              "id": "110",
+              "file": "es-seraphina/110.mp3",
+              "title": "110",
+              "group": "Coronilla de la Divina Misericordia",
+              "text": "por la derrota de Satanás.",
+              "sources": [],
+              "bytes": 7053
+            },
+            {
+              "id": "120",
+              "file": "es-seraphina/120.mp3",
+              "title": "120",
+              "group": "Coronilla de la Divina Misericordia",
+              "text": "por el triunfo del Inmaculado Corazón de María.",
+              "sources": [],
+              "bytes": 12045
+            },
+            {
+              "id": "130",
+              "file": "es-seraphina/130.mp3",
+              "title": "130",
+              "group": "Coronilla de la Divina Misericordia",
+              "text": "Reina de la Paz, ruega por nosotros.",
+              "sources": [],
+              "bytes": 12717
             }
           ]
         }
@@ -5449,7 +5809,7 @@
           "voice": "Florian Multilingual",
           "language": "italian",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -5982,6 +6342,42 @@
                 }
               ],
               "bytes": 23373
+            },
+            {
+              "id": "100",
+              "file": "it-florian/100.mp3",
+              "title": "100",
+              "group": "Coroncina della Divina Misericordia",
+              "text": "per la vittoria di Maria.",
+              "sources": [],
+              "bytes": 7149
+            },
+            {
+              "id": "110",
+              "file": "it-florian/110.mp3",
+              "title": "110",
+              "group": "Coroncina della Divina Misericordia",
+              "text": "per la sconfitta di Satana.",
+              "sources": [],
+              "bytes": 6765
+            },
+            {
+              "id": "120",
+              "file": "it-florian/120.mp3",
+              "title": "120",
+              "group": "Coroncina della Divina Misericordia",
+              "text": "per il trionfo del Cuore Immacolato di Maria.",
+              "sources": [],
+              "bytes": 10509
+            },
+            {
+              "id": "130",
+              "file": "it-florian/130.mp3",
+              "title": "130",
+              "group": "Coroncina della Divina Misericordia",
+              "text": "Regina della pace, prega per noi.",
+              "sources": [],
+              "bytes": 9549
             }
           ]
         },
@@ -5990,7 +6386,7 @@
           "voice": "Seraphina Multilingual",
           "language": "italian",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -6523,6 +6919,42 @@
                 }
               ],
               "bytes": 25965
+            },
+            {
+              "id": "100",
+              "file": "it-seraphina/100.mp3",
+              "title": "100",
+              "group": "Coroncina della Divina Misericordia",
+              "text": "per la vittoria di Maria.",
+              "sources": [],
+              "bytes": 10893
+            },
+            {
+              "id": "110",
+              "file": "it-seraphina/110.mp3",
+              "title": "110",
+              "group": "Coroncina della Divina Misericordia",
+              "text": "per la sconfitta di Satana.",
+              "sources": [],
+              "bytes": 7245
+            },
+            {
+              "id": "120",
+              "file": "it-seraphina/120.mp3",
+              "title": "120",
+              "group": "Coroncina della Divina Misericordia",
+              "text": "per il trionfo del Cuore Immacolato di Maria.",
+              "sources": [],
+              "bytes": 10701
+            },
+            {
+              "id": "130",
+              "file": "it-seraphina/130.mp3",
+              "title": "130",
+              "group": "Coroncina della Divina Misericordia",
+              "text": "Regina della pace, prega per noi.",
+              "sources": [],
+              "bytes": 10029
             }
           ]
         }
@@ -6537,7 +6969,7 @@
           "voice": "Florian Multilingual",
           "language": "portuguese",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -7070,6 +7502,42 @@
                 }
               ],
               "bytes": 22317
+            },
+            {
+              "id": "100",
+              "file": "pt-florian/100.mp3",
+              "title": "100",
+              "group": "Terço da Divina Misericórdia",
+              "text": "pela vitória de Maria.",
+              "sources": [],
+              "bytes": 5517
+            },
+            {
+              "id": "110",
+              "file": "pt-florian/110.mp3",
+              "title": "110",
+              "group": "Terço da Divina Misericórdia",
+              "text": "pela derrota de Satanás.",
+              "sources": [],
+              "bytes": 6861
+            },
+            {
+              "id": "120",
+              "file": "pt-florian/120.mp3",
+              "title": "120",
+              "group": "Terço da Divina Misericórdia",
+              "text": "pelo triunfo do Imaculado Coração de Maria.",
+              "sources": [],
+              "bytes": 10893
+            },
+            {
+              "id": "130",
+              "file": "pt-florian/130.mp3",
+              "title": "130",
+              "group": "Terço da Divina Misericórdia",
+              "text": "Rainha da paz, rogai por nós.",
+              "sources": [],
+              "bytes": 10029
             }
           ]
         },
@@ -7078,7 +7546,7 @@
           "voice": "Seraphina Multilingual",
           "language": "portuguese",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -7611,6 +8079,42 @@
                 }
               ],
               "bytes": 23565
+            },
+            {
+              "id": "100",
+              "file": "pt-seraphina/100.mp3",
+              "title": "100",
+              "group": "Terço da Divina Misericórdia",
+              "text": "pela vitória de Maria.",
+              "sources": [],
+              "bytes": 6381
+            },
+            {
+              "id": "110",
+              "file": "pt-seraphina/110.mp3",
+              "title": "110",
+              "group": "Terço da Divina Misericórdia",
+              "text": "pela derrota de Satanás.",
+              "sources": [],
+              "bytes": 7533
+            },
+            {
+              "id": "120",
+              "file": "pt-seraphina/120.mp3",
+              "title": "120",
+              "group": "Terço da Divina Misericórdia",
+              "text": "pelo triunfo do Imaculado Coração de Maria.",
+              "sources": [],
+              "bytes": 11661
+            },
+            {
+              "id": "130",
+              "file": "pt-seraphina/130.mp3",
+              "title": "130",
+              "group": "Terço da Divina Misericórdia",
+              "text": "Rainha da paz, rogai por nós.",
+              "sources": [],
+              "bytes": 10317
             }
           ]
         }
@@ -7625,7 +8129,7 @@
           "voice": "Florian Multilingual",
           "language": "latin",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -8158,6 +8662,42 @@
                 }
               ],
               "bytes": 18861
+            },
+            {
+              "id": "100",
+              "file": "la-florian/100.mp3",
+              "title": "100",
+              "group": "Corona Divinae Misericordiae",
+              "text": "pro victoria Mariae.",
+              "sources": [],
+              "bytes": 6093
+            },
+            {
+              "id": "110",
+              "file": "la-florian/110.mp3",
+              "title": "110",
+              "group": "Corona Divinae Misericordiae",
+              "text": "ad Satanam devincendum.",
+              "sources": [],
+              "bytes": 7437
+            },
+            {
+              "id": "120",
+              "file": "la-florian/120.mp3",
+              "title": "120",
+              "group": "Corona Divinae Misericordiae",
+              "text": "pro triumpho Immaculati Cordis Mariae.",
+              "sources": [],
+              "bytes": 10989
+            },
+            {
+              "id": "130",
+              "file": "la-florian/130.mp3",
+              "title": "130",
+              "group": "Corona Divinae Misericordiae",
+              "text": "Regina pacis, ora pro nobis.",
+              "sources": [],
+              "bytes": 9165
             }
           ]
         },
@@ -8166,7 +8706,7 @@
           "voice": "Seraphina Multilingual",
           "language": "latin",
           "version": "1.1",
-          "clipCount": 38,
+          "clipCount": 42,
           "clips": [
             {
               "id": "010",
@@ -8699,6 +9239,42 @@
                 }
               ],
               "bytes": 23373
+            },
+            {
+              "id": "100",
+              "file": "la-seraphina/100.mp3",
+              "title": "100",
+              "group": "Corona Divinae Misericordiae",
+              "text": "pro victoria Mariae.",
+              "sources": [],
+              "bytes": 7053
+            },
+            {
+              "id": "110",
+              "file": "la-seraphina/110.mp3",
+              "title": "110",
+              "group": "Corona Divinae Misericordiae",
+              "text": "ad Satanam devincendum.",
+              "sources": [],
+              "bytes": 8589
+            },
+            {
+              "id": "120",
+              "file": "la-seraphina/120.mp3",
+              "title": "120",
+              "group": "Corona Divinae Misericordiae",
+              "text": "pro triumpho Immaculati Cordis Mariae.",
+              "sources": [],
+              "bytes": 11949
+            },
+            {
+              "id": "130",
+              "file": "la-seraphina/130.mp3",
+              "title": "130",
+              "group": "Corona Divinae Misericordiae",
+              "text": "Regina pacis, ora pro nobis.",
+              "sources": [],
+              "bytes": 10317
             }
           ]
         }
