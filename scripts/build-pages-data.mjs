@@ -4,7 +4,7 @@ import path from 'node:path';
 const repoRoot = path.resolve(new URL('..', import.meta.url).pathname);
 const textsPath = path.join(repoRoot, 'basic-prayer-texts.json');
 const audioLanguagesDir = path.join(repoRoot, 'audio-languages');
-const audioFsBuilderPath = path.join(repoRoot, 'build_audiofs.py');
+const audioPackagePath = path.join(repoRoot, 'audio-package.json');
 const outputPath = path.join(repoRoot, 'audio-data.json');
 const siteDirArg = process.argv.find((arg) => arg.startsWith('--site-dir='));
 const siteDir = siteDirArg ? path.resolve(repoRoot, siteDirArg.split('=').slice(1).join('=')) : null;
@@ -458,9 +458,11 @@ async function getAudioLanguageTexts(languageCode) {
 }
 
 async function getAudioVersion() {
-  const source = await fs.readFile(audioFsBuilderPath, 'utf8');
-  const match = source.match(/^DEFAULT_MANIFEST_VERSION\s*=\s*["']([^"']+)["']/m);
-  return match ? match[1] : 'unknown';
+  const audioPackage = await readJson(audioPackagePath);
+  if (audioPackage.format !== 'smartrosary-audio-package-v1' || !audioPackage.version) {
+    throw new Error('audio-package.json must contain format smartrosary-audio-package-v1 and a version');
+  }
+  return audioPackage.version;
 }
 
 function getClipTitle(id, languageCode) {

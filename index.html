@@ -476,7 +476,7 @@
           hideText: 'Hide text',
           showText: 'Show text',
           selectedLanguage: 'Audio language',
-          audioVoiceVersion: 'Audio voice version',
+          audioPackageVersion: 'Audio package version',
           shown: 'shown',
           unknown: 'unknown',
           noMatches: 'No audio files match the current filter.',
@@ -501,7 +501,7 @@
           hideText: 'Ukryj tekst',
           showText: 'Pokaż tekst',
           selectedLanguage: 'Język audio',
-          audioVoiceVersion: 'Wersja głosu audio',
+          audioPackageVersion: 'Wersja pakietu audio',
           shown: 'pokazano',
           unknown: 'nieznana',
           noMatches: 'Żaden plik audio nie pasuje do bieżącego filtra.',
@@ -526,7 +526,7 @@
           hideText: 'Text ausblenden',
           showText: 'Text anzeigen',
           selectedLanguage: 'Audiosprache',
-          audioVoiceVersion: 'Audiostimmen-Version',
+          audioPackageVersion: 'Audiopaket-Version',
           shown: 'angezeigt',
           unknown: 'unbekannt',
           noMatches: 'Keine Audiodateien entsprechen dem aktuellen Filter.',
@@ -551,7 +551,7 @@
           hideText: 'Masquer le texte',
           showText: 'Afficher le texte',
           selectedLanguage: 'Langue audio',
-          audioVoiceVersion: 'Version de la voix audio',
+          audioPackageVersion: 'Version du paquet audio',
           shown: 'affichés',
           unknown: 'inconnue',
           noMatches: 'Aucun fichier audio ne correspond au filtre actuel.',
@@ -576,7 +576,7 @@
           hideText: 'Ocultar texto',
           showText: 'Mostrar texto',
           selectedLanguage: 'Idioma del audio',
-          audioVoiceVersion: 'Versión de la voz de audio',
+          audioPackageVersion: 'Versión del paquete de audio',
           shown: 'mostrados',
           unknown: 'desconocida',
           noMatches: 'Ningún archivo de audio coincide con el filtro actual.',
@@ -601,7 +601,7 @@
           hideText: 'Ocultar texto',
           showText: 'Mostrar texto',
           selectedLanguage: 'Idioma do áudio',
-          audioVoiceVersion: 'Versão da voz de áudio',
+          audioPackageVersion: 'Versão do pacote de áudio',
           shown: 'mostrados',
           unknown: 'desconhecida',
           noMatches: 'Nenhum ficheiro de áudio corresponde ao filtro atual.',
@@ -782,7 +782,7 @@
         els.summary.innerHTML = `
           <div class="stat"><strong>${escapeHtml(language.name)}</strong><span>${escapeHtml(dict.selectedLanguage)}</span></div>
           <div class="stat"><strong>${escapeHtml(variant.voice)}</strong><span>${escapeHtml(variant.id)}</span></div>
-          <div class="stat"><strong><span class="version-pill">v${escapeHtml(variant.version || dict.unknown)}</span></strong><span>${escapeHtml(dict.audioVoiceVersion)}</span></div>
+          <div class="stat"><strong><span class="version-pill">v${escapeHtml(variant.version || dict.unknown)}</span></strong><span>${escapeHtml(dict.audioPackageVersion)}</span></div>
           <div class="stat"><strong>${variant.clipCount}</strong><span>${clips.length} ${escapeHtml(dict.shown)} · ${formatBytes(bytes)}</span></div>
         `;
       }

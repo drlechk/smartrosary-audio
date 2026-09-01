@@ -10,6 +10,7 @@ audio LittleFS partition.
 - `audio-languages/` contains audio-only normalized language text derived from the canonical submodule.
 - `mystery-prefix.json` contains language-specific text used to prefix mystery title audio.
 - `replace-for-audio.json` contains language-specific text replacements applied before TTS.
+- `audio-package.json` records the current published audio package version used by the preview page.
 - `generate_audio.py` generates raw MP3 files through the local Chatterbox API
   and postprocesses them into final voice folders.
 - `pl-florian/` and `pl-seraphina/` contain generated Polish MP3s using the German multilingual voice references.
@@ -305,6 +306,11 @@ node scripts/build-pages-data.mjs --site-dir=_site
 The GitHub Actions workflow in `.github/workflows/pages.yml` runs the same build
 on every push to `main` and deploys only the public preview files, generated
 `audio-data.json`, and the supported MP3 voice directories to GitHub Pages.
+The preview reads its displayed package version from `audio-package.json`. Keep
+that version aligned with every item in the installer repository's
+`audio/manifest.json` when publishing a new audio package release. This package
+version is independent from the embedded `/audio-manifest.json` format version
+used by firmware for MP3 durations.
 Before the first deployment, enable GitHub Pages for this repository and set the
 source to GitHub Actions in the repository Pages settings. Alternatively, add a
 `PAGES_TOKEN` repository secret with Pages write permission so the workflow can
