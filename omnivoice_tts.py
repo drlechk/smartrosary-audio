@@ -1,6 +1,8 @@
 """Client for the upstream OmniVoice Gradio demo (Python standard library only)."""
 from __future__ import annotations
 
+from audio_encoding import OMNIVOICE_MP3_OPTIONS
+
 import json
 import shutil
 import subprocess
@@ -133,7 +135,7 @@ class OmniVoiceClient:
             source, target = Path(directory) / 'source.wav', Path(directory) / 'output.mp3'
             source.write_bytes(audio)
             subprocess.run([self.ffmpeg, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(source),
-                            '-vn', '-codec:a', 'libmp3lame', '-q:a', '2', str(target)], check=True)
+                            '-vn', *OMNIVOICE_MP3_OPTIONS, str(target)], check=True)
             if not target.exists() or not target.stat().st_size:
                 raise RuntimeError('OmniVoice MP3 conversion produced no audio')
             return target.read_bytes()

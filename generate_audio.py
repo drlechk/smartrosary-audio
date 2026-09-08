@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from audio_layout import voice_directory
+from audio_encoding import OMNIVOICE_MP3_OPTIONS, write_omnivoice_mp3
 
 import argparse
 import json
@@ -324,6 +325,7 @@ def trim_trailing_silence(
     keep: float,
     threshold: str,
     trailing_noise_window: float,
+    mp3_options: tuple[str, ...] | None = None,
 ) -> None:
     ffmpeg_path = shutil.which(ffmpeg) if not Path(ffmpeg).is_absolute() else ffmpeg
     if not ffmpeg_path:
@@ -412,10 +414,7 @@ def trim_trailing_silence(
         str(output_path),
         "-t",
         f"{cutoff:.3f}",
-        "-codec:a",
-        "libmp3lame",
-        "-q:a",
-        "2",
+        *(mp3_options or ("-codec:a", "libmp3lame", "-q:a", "2")),
         str(trimmed_path),
     ]
 
@@ -488,6 +487,7 @@ def postprocess_audio(
     trim_keep: float,
     trim_threshold: str,
     trim_trailing_noise_window: float,
+    mp3_options: tuple[str, ...] | None = None,
 ) -> None:
     selected_tool = tool
     if selected_tool == "auto":
@@ -518,6 +518,7 @@ def postprocess_audio(
             keep=trim_keep,
             threshold=trim_threshold,
             trailing_noise_window=trim_trailing_noise_window,
+            mp3_options=mp3_options,
         )
         print(f"[clean:ffmpeg] {output_path.parent.name}/{output_path.name}")
         return
@@ -532,7 +533,8 @@ def ffmpeg_binary(ffmpeg: str) -> str:
     return str(ffmpeg_path)
 
 
-def concat_audio_copies(source_path: Path, output_path: Path, *, count: int, ffmpeg: str) -> None:
+def concat_audio_copies(source_path: Path, output_path: Path, *, count: int, ffmpeg: str,
+                        mp3_options: tuple[str, ...] | None = None) -> None:
     if count < 2:
         raise ValueError("repeat count must be at least 2")
 
@@ -559,10 +561,7 @@ def concat_audio_copies(source_path: Path, output_path: Path, *, count: int, ffm
                 "0",
                 "-i",
                 str(list_path),
-                "-codec:a",
-                "libmp3lame",
-                "-q:a",
-                "2",
+                *(mp3_options or ("-codec:a", "libmp3lame", "-q:a", "2")),
                 str(repeated_path),
             ],
             check=True,
@@ -585,6 +584,7 @@ def postprocess_repeated_audio(
     trim_keep: float,
     trim_threshold: str,
     trim_trailing_noise_window: float,
+    mp3_options: tuple[str, ...] | None = None,
 ) -> None:
     with tempfile.TemporaryDirectory(prefix=f".{output_path.stem}-single-", dir=output_path.parent) as temp_dir:
         cleaned_source = Path(temp_dir) / output_path.name
@@ -598,8 +598,9 @@ def postprocess_repeated_audio(
             trim_keep=trim_keep,
             trim_threshold=trim_threshold,
             trim_trailing_noise_window=trim_trailing_noise_window,
+            mp3_options=mp3_options,
         )
-        concat_audio_copies(cleaned_source, output_path, count=repeat_count, ffmpeg=ffmpeg)
+        concat_audio_copies(cleaned_source, output_path, count=repeat_count, ffmpeg=ffmpeg, mp3_options=mp3_options)
 
 
 def api_language(value: str | None) -> str | None:
@@ -782,6 +783,7 @@ def generate_variant(
                 trim_keep=trim_keep,
                 trim_threshold=trim_threshold,
                 trim_trailing_noise_window=trim_trailing_noise_window,
+                mp3_options=OMNIVOICE_MP3_OPTIONS if backend == "omnivoice" else None,
             )
         else:
             _source_text, repeat_count = repeat_plan
@@ -796,7 +798,11 @@ def generate_variant(
                 trim_keep=trim_keep,
                 trim_threshold=trim_threshold,
                 trim_trailing_noise_window=trim_trailing_noise_window,
+                mp3_options=OMNIVOICE_MP3_OPTIONS if backend == "omnivoice" else None,
             )
+        if backend == "omnivoice":
+            # auto-editor and older raw caches can use a different encoding.
+            write_omnivoice_mp3(output_path, output_path, ffmpeg=ffmpeg)
 
 
 def main() -> int:

@@ -174,6 +174,12 @@ upstream Gradio demo API. The default server is `http://192.168.3.201:8005`;
 override it with `--api-url`. Chatterbox remains the default backend.
 No additional Python packages are required. `ffmpeg` is required to convert
 OmniVoice's WAV response to MP3, even with `--raw-only` or cleanup disabled.
+The default is MP3 at **32 kbit/s constant bitrate, 24 kHz, mono** for both raw
+and final OmniVoice output. Cleanup and repeated-prayer assembly retain this
+profile. `ffprobe` (included with ffmpeg) checks final output so already matching
+files are copied unchanged instead of encoded again. The committed OmniVoice
+clips and the preview use this same profile.
+
 
 Generate a female voice-design preview in a separate output directory:
 
@@ -413,8 +419,9 @@ the same visual style as the SmartRosary landing page and lets visitors select a
 supported language, choose a voice variant, browse every generated MP3, and play
 clips in the browser. Every clip shows its MP3 encoding: bitrate, sample rate,
 and mono/stereo channels. These values are read from the actual preview file;
-for variable-bitrate MP3s, the bitrate is the stream average. Device packages
-may use different encoding, as described under Firmware Packaging.
+for variable-bitrate MP3s, the bitrate is the stream average. The default OmniVoice
+preview and device encoding is `MP3 · 32 kb/s · 24 kHz · Mono`. Custom or older
+files can still have other encoding parameters.
 
 The Pages data builder requires `ffprobe`, included with `ffmpeg`
 (`brew install ffmpeg` on macOS). CI installs it before building the site.
@@ -530,29 +537,31 @@ have it installed, the script automatically re-runs with PlatformIO's Python at
 `~/.platformio/penv/bin/python`, which is the same environment used by the
 firmware build.
 
-OmniVoice device images encode temporary copies at 32 kbit/s, mono, 24 kHz so all
-42 clips fit the existing `0x134000` partition. Source and preview MP3s retain
-their original quality; Chatterbox clips are packaged unchanged. The embedded
+OmniVoice generation, preview clips, and device images default to 32 kbit/s,
+mono, 24 kHz so all 42 clips fit the existing `0x134000` partition. The shared
+`audio_encoding.py` profile is also used after cleanup and repetition. Device
+packaging copies matching files unchanged; older or custom MP3s are normalized
+in temporary files, leaving their source files intact. Chatterbox clips are
+packaged unchanged. The embedded
 duration manifest describes the packaged clips and includes `id`, `backend`, and
 `package_version` alongside the existing version `1.1` duration format.
 
-After building every desired variant, export all configured packages to the
-installer (the script checks all source images before copying):
+## Installer Publication
 
-```sh
-python3 - <<'PYTHON'
-import json, subprocess
-for variant in json.load(open('basic-prayer-texts.json'))['voices']:
-    subprocess.run(['./build_audiofs.py', variant], check=True)
-PYTHON
-python3 scripts/export-installer-audio.py ../smartrosary-web-installer
-```
+The web installer pins this repository under `sources/smartrosary-audio` and
+builds every configured voice during its site deployment. After committing and
+pushing audio changes, update and stage that submodule pin in the installer,
+then run its documented `scripts/build-site.mjs` build and regression checks.
+The installer generates all binaries and `audio/manifest.json` in `dist/`, with
+stable IDs, backend/speaker metadata, sizes, and SHA-256 hashes. Commit and push
+the reviewed installer pin to publish the new content. Manual binary copying is
+not required. Update the firmware audio submodule pin for matching firmware
+content builds.
 
-The export writes `audio/<backend>/<language>-<speaker>/audio-rosary.bin` and
-updates `audio/manifest.json` with stable IDs, backend/speaker metadata, sizes,
-and SHA-256 hashes. Previously exported flat package paths are removed. Publish
-the installer and preview alongside the new source layout. Existing Chatterbox
-IDs and OmniVoice `-omnivoice` IDs remain valid; direct old MP3/bin URLs move.
+The standalone `scripts/export-installer-audio.py` remains available for legacy
+consumers with an existing `audio/manifest.json`. It requires all configured
+images in this repository's `build/` directory and copies them into that legacy
+consumer's backend folders. It is not used by the submodule-based installer.
 
 `replace-for-audio.json` remains shared by both synthesis backends and is applied
 to mystery text after prefixes, before TTS. Reorganizing or packaging existing

@@ -21,7 +21,7 @@ test('reads actual Chatterbox and OmniVoice source encodings', async () => {
   assert.equal(omnivoice.codec, 'mp3');
   assert.equal(omnivoice.sampleRate, 24000);
   assert.equal(omnivoice.channels, 1);
-  assert.ok(omnivoice.bitRate > chatterbox.bitRate, 'show source encoding rather than the 32 kbit/s device encoding');
+  assert.deepEqual(omnivoice, chatterbox);
 });
 
 test('missing files fail explicitly instead of publishing placeholder encoding', async () => {

@@ -10,6 +10,7 @@ import sys
 import subprocess
 import tempfile
 from audio_layout import BACKENDS, voice_directory
+from audio_encoding import write_omnivoice_mp3
 from pathlib import Path
 
 
@@ -319,10 +320,7 @@ def main() -> int:
             if backend == "omnivoice":
                 packaged_source = Path(temporary)
                 for clip in sorted(source_dir.glob("*.mp3")):
-                    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                                    "-i", str(clip), "-map_metadata", "-1", "-ac", "1",
-                                    "-ar", "24000", "-codec:a", "libmp3lame", "-b:a", "32k",
-                                    str(packaged_source / clip.name)], check=True)
+                    write_omnivoice_mp3(clip, packaged_source / clip.name)
             if not list(packaged_source.glob("*.mp3")):
                 raise ValueError(f"no MP3 clips in {source_dir}")
             file_count, skipped_count = build_audiofs(

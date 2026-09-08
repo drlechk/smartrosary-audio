@@ -42,6 +42,9 @@ class OmniVoiceTests(unittest.TestCase):
                             io.BytesIO(b'WAV bytes')]
         def convert(command, **kwargs):
             self.assertEqual(Path(command[command.index('-i') + 1]).read_bytes(), b'WAV bytes')
+            self.assertEqual(command[command.index('-b:a') + 1], '32k')
+            self.assertEqual(command[command.index('-ar') + 1], '24000')
+            self.assertEqual(command[command.index('-ac') + 1], '1')
             Path(command[-1]).write_bytes(b'MP3 bytes')
         with patch('omnivoice_tts.subprocess.run', side_effect=convert):
             result = self.client({'mode': 'design', 'gender': 'female', 'speed': 0.9}).generate('Jesus, I trust in You.')
@@ -118,7 +121,8 @@ class GeneratorTests(unittest.TestCase):
     @patch('generate_audio.OmniVoiceClient')
     @patch('generate_audio.post_tts')
     @patch('generate_audio.postprocess_repeated_audio')
-    def test_omnivoice_repeat_cleanup_is_offline(self, cleanup, chatterbox, client):
+    @patch('generate_audio.write_omnivoice_mp3')
+    def test_omnivoice_repeat_cleanup_is_offline(self, encode, cleanup, chatterbox, client):
         client.return_value.generate.return_value = b'mp3'
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -129,6 +133,8 @@ class GeneratorTests(unittest.TestCase):
             client.assert_not_called()
             chatterbox.assert_not_called()
             self.assertEqual(cleanup.call_args.kwargs['repeat_count'], 3)
+            self.assertEqual(cleanup.call_args.kwargs['mp3_options'], generator.OMNIVOICE_MP3_OPTIONS)
+            encode.assert_called_once()
 
 class ResumeTests(unittest.TestCase):
     generate = GeneratorTests.generate
