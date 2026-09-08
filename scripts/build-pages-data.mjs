@@ -1,5 +1,6 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { BACKENDS } from './audio-selection.mjs';
 
 const repoRoot = path.resolve(new URL('..', import.meta.url).pathname);
 const textsPath = path.join(repoRoot, 'basic-prayer-texts.json');
@@ -504,6 +505,7 @@ async function copyPublicFiles(voiceIds) {
   await copyFileIntoSite('index.html');
   await copyFileIntoSite('favicon.svg');
   await copyFileIntoSite('audio-data.json');
+  await copyFileIntoSite('scripts/audio-selection.mjs');
   for (const voiceId of voiceIds) {
     const sourceDir = path.join(repoRoot, voiceId);
     const targetDir = path.join(siteDir, voiceId);
@@ -524,7 +526,8 @@ async function build() {
 
   for (const [voiceId, voiceInfo] of Object.entries(voices)) {
     const languageCode = voiceInfo.texts;
-    const voiceDir = path.join(repoRoot, voiceId);
+    const relativeDir = `${voiceInfo.backend || 'chatterbox'}/${voiceId.replace(/-omnivoice$/, '')}`;
+    const voiceDir = path.join(repoRoot, relativeDir);
     if (!(await exists(voiceDir))) continue;
 
     const files = (await fs.readdir(voiceDir))
@@ -532,7 +535,7 @@ async function build() {
       .sort((a, b) => clipSortKey(path.basename(a, '.mp3')) - clipSortKey(path.basename(b, '.mp3')));
 
     if (!files.length) continue;
-    publicVoiceIds.push(voiceId);
+    publicVoiceIds.push(relativeDir);
 
     const audioTexts = await getAudioLanguageTexts(languageCode);
     const clips = await Promise.all(files.map(async (fileName) => {
@@ -540,7 +543,7 @@ async function build() {
       const stat = await fs.stat(path.join(voiceDir, fileName));
       return {
         id,
-        file: `${voiceId}/${fileName}`,
+        file: `${relativeDir}/${fileName}`,
         title: getClipTitle(id, languageCode),
         group: getClipGroup(id, languageCode),
         text: basic.texts?.[languageCode]?.[id] || audioTexts[id] || '',
@@ -560,6 +563,8 @@ async function build() {
     languages.get(languageCode).variants.push({
       id: voiceId,
       voice: voiceInfo.voice || voiceId,
+      backend: voiceInfo.backend || 'chatterbox',
+      speakerId: voiceInfo.speaker_id || voiceId.split('-').slice(1).join('-'),
       language: voiceInfo.language || languageCode,
       version: audioVersion,
       clipCount: clips.length,
@@ -568,6 +573,7 @@ async function build() {
   }
 
   const data = {
+    backends: BACKENDS.filter((backend) => Array.from(languages.values()).some((language) => language.variants.some((variant) => variant.backend === backend.id))),
     languages: Array.from(languages.values())
       .sort((a, b) => {
         const aOrder = languageOrder.indexOf(a.code);

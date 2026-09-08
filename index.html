@@ -124,7 +124,7 @@
 
     .tools {
       display: grid;
-      grid-template-columns: minmax(180px, 240px) minmax(180px, 240px) minmax(0, 1fr) minmax(140px, auto);
+      grid-template-columns: minmax(130px, 0.8fr) minmax(140px, 0.8fr) minmax(180px, 1.2fr) minmax(160px, 1fr) auto;
       gap: 0.85rem;
       align-items: end;
       margin: 1.5rem 0;
@@ -354,7 +354,7 @@
       opacity: 0.78;
     }
 
-    @media (max-width: 800px) {
+    @media (max-width: 1050px) {
       header {
         align-items: flex-start;
         flex-direction: column;
@@ -426,6 +426,10 @@
 
       <div class="tools">
         <div class="field">
+          <label for="backendControl" data-i18n="controlBackend">Zestaw audio</label>
+          <select id="backendControl"></select>
+        </div>
+        <div class="field">
           <label for="languageControl" data-i18n="controlLanguage">Język audio</label>
           <select id="languageControl"></select>
         </div>
@@ -455,7 +459,8 @@
     <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
   </footer>
 
-  <script>
+  <script type="module">
+    import { selectAudio } from './scripts/audio-selection.mjs';
     (function () {
       const DEFAULT_LANGUAGE = 'pl';
       const strings = {
@@ -465,6 +470,7 @@
           headline: 'Smart Rosary Audio',
           lead: 'Preview every generated prayer and mystery MP3 for each supported language.',
           labelLanguage: 'Page language:',
+          controlBackend: 'Audio set',
           controlLanguage: 'Audio language',
           controlVoice: 'Voice',
           filterAudio: 'Filter audio files',
@@ -490,6 +496,7 @@
           headline: 'Smart Rosary Audio',
           lead: 'Odsłuchaj wygenerowane modlitwy i tajemnice MP3 dla każdego obsługiwanego języka.',
           labelLanguage: 'Język strony:',
+          controlBackend: 'Zestaw audio',
           controlLanguage: 'Język audio',
           controlVoice: 'Głos',
           filterAudio: 'Filtruj pliki audio',
@@ -515,6 +522,7 @@
           headline: 'Smart Rosary Audio',
           lead: 'Hören Sie alle erzeugten Gebete und Geheimnisse als MP3 für jede unterstützte Sprache an.',
           labelLanguage: 'Seitensprache:',
+          controlBackend: 'Audio-Set',
           controlLanguage: 'Audiosprache',
           controlVoice: 'Stimme',
           filterAudio: 'Audiodateien filtern',
@@ -540,6 +548,7 @@
           headline: 'Smart Rosary Audio',
           lead: 'Écoutez chaque prière et mystère MP3 généré pour chaque langue prise en charge.',
           labelLanguage: 'Langue de la page :',
+          controlBackend: 'Collection audio',
           controlLanguage: 'Langue audio',
           controlVoice: 'Voix',
           filterAudio: 'Filtrer les fichiers audio',
@@ -565,6 +574,7 @@
           headline: 'Smart Rosary Audio',
           lead: 'Escucha cada oración y misterio MP3 generado para cada idioma compatible.',
           labelLanguage: 'Idioma de la página:',
+          controlBackend: 'Conjunto de audio',
           controlLanguage: 'Idioma del audio',
           controlVoice: 'Voz',
           filterAudio: 'Filtrar archivos de audio',
@@ -590,6 +600,7 @@
           headline: 'Smart Rosary Audio',
           lead: 'Ouça cada oração e mistério MP3 gerado para cada idioma suportado.',
           labelLanguage: 'Idioma da página:',
+          controlBackend: 'Conjunto de áudio',
           controlLanguage: 'Idioma do áudio',
           controlVoice: 'Voz',
           filterAudio: 'Filtrar ficheiros de áudio',
@@ -624,6 +635,7 @@
         uiLanguage: new URLSearchParams(location.search).get('ui') || localStorage.getItem('smartrosaryAudioUiLanguage') || DEFAULT_LANGUAGE,
         audioLanguage: new URLSearchParams(location.search).get('lang') || localStorage.getItem('smartrosaryAudioLanguage') || DEFAULT_LANGUAGE,
         voice: new URLSearchParams(location.search).get('voice') || localStorage.getItem('smartrosaryAudioVoice') || '',
+        backend: new URLSearchParams(location.search).get('backend') || (new URLSearchParams(location.search).has('voice') ? '' : localStorage.getItem('smartrosaryAudioBackend')) || '',
         query: '',
         showAllText: false,
         textOverrides: new Map()
@@ -633,6 +645,7 @@
         language: document.getElementById('language'),
         languageControl: document.getElementById('languageControl'),
         voiceControl: document.getElementById('voiceControl'),
+        backendControl: document.getElementById('backendControl'),
         search: document.getElementById('search'),
         textControl: document.getElementById('textControl'),
         summary: document.getElementById('summary'),
@@ -670,12 +683,16 @@
         return `${minutes}:${rest}`;
       }
 
-      function getAudioLanguage() {
-        return state.data.languages.find((language) => language.code === state.audioLanguage) || state.data.languages[0];
+      function getSelection() {
+        return selectAudio(state.data, { backend: state.backend, language: state.audioLanguage, voice: state.voice });
       }
 
-      function getVariant(language) {
-        return language.variants.find((variant) => variant.id === state.voice) || language.variants[0];
+      function getAudioLanguage() {
+        return getSelection().language;
+      }
+
+      function getVariant() {
+        return getSelection().variant;
       }
 
       function getStrings(languageCode = state.uiLanguage) {
@@ -750,27 +767,29 @@
         const params = new URLSearchParams();
         params.set('ui', state.uiLanguage);
         params.set('lang', state.audioLanguage);
+        params.set('backend', state.backend);
         if (state.voice) params.set('voice', state.voice);
         history.replaceState(null, '', `${location.pathname}?${params.toString()}`);
       }
 
       function syncSelectOptions() {
-        const uiLanguageOptions = Object.keys(strings).map((code) =>
+        const selected = getSelection();
+        state.backend = selected.backend;
+        state.audioLanguage = selected.language.code;
+        state.voice = selected.variant.id;
+        els.language.innerHTML = Object.keys(strings).map((code) =>
           `<option value="${escapeHtml(code)}">${escapeHtml(uiLanguageNames[code] || code.toUpperCase())}</option>`
         ).join('');
-        const audioLanguageOptions = state.data.languages.map((language) =>
+        els.language.value = state.uiLanguage;
+        els.backendControl.innerHTML = selected.backends.map((item) =>
+          `<option value="${escapeHtml(item.id)}">${escapeHtml(item.label)}</option>`
+        ).join('');
+        els.backendControl.value = state.backend;
+        els.languageControl.innerHTML = selected.languages.map((language) =>
           `<option value="${escapeHtml(language.code)}">${escapeHtml(language.name)}</option>`
         ).join('');
-        els.language.innerHTML = uiLanguageOptions;
-        els.languageControl.innerHTML = audioLanguageOptions;
-        els.language.value = state.uiLanguage;
         els.languageControl.value = state.audioLanguage;
-
-        const language = getAudioLanguage();
-        const variant = getVariant(language);
-        state.audioLanguage = language.code;
-        state.voice = variant.id;
-        els.voiceControl.innerHTML = language.variants.map((item) =>
+        els.voiceControl.innerHTML = selected.variants.map((item) =>
           `<option value="${escapeHtml(item.id)}">${escapeHtml(item.voice)} · v${escapeHtml(item.version || getStrings().unknown)}</option>`
         ).join('');
         els.voiceControl.value = state.voice;
@@ -788,6 +807,8 @@
       }
 
       function renderClips() {
+        els.clipList.querySelectorAll('audio').forEach((audio) => audio.pause());
+        syncSelectOptions();
         const language = getAudioLanguage();
         const variant = getVariant(language);
         const dict = getStrings();
@@ -800,13 +821,13 @@
 
         document.documentElement.lang = state.uiLanguage;
         applyPageText();
-        syncSelectOptions();
         renderSummary(language, variant, clips);
         updateTextControl();
         updateUrl();
         localStorage.setItem('smartrosaryAudioUiLanguage', state.uiLanguage);
         localStorage.setItem('smartrosaryAudioLanguage', state.audioLanguage);
         localStorage.setItem('smartrosaryAudioVoice', state.voice);
+        localStorage.setItem('smartrosaryAudioBackend', state.backend);
 
         if (!clips.length) {
           els.clipList.innerHTML = `<div class="empty">${escapeHtml(dict.noMatches)}</div>`;
@@ -857,6 +878,10 @@
       }
 
       function bindEvents() {
+        els.backendControl.addEventListener('change', (event) => {
+          state.backend = event.target.value;
+          renderClips();
+        });
         els.language.addEventListener('change', (event) => setUiLanguage(event.target.value));
         els.languageControl.addEventListener('change', (event) => setAudioLanguage(event.target.value));
         els.voiceControl.addEventListener('change', (event) => {

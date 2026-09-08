@@ -7,6 +7,9 @@ import argparse
 import json
 import os
 import sys
+import subprocess
+import tempfile
+from audio_layout import BACKENDS, voice_directory
 from pathlib import Path
 
 
@@ -162,7 +165,7 @@ def mp3_duration_ms(path: Path) -> int:
     return int((total_us + 500) // 1000) if frames and total_us else 0
 
 
-def build_audio_manifest(source_dir: Path, version: str) -> bytes:
+def build_audio_manifest(source_dir: Path, version: str, metadata=None) -> bytes:
     durations_ms = {}
     for item in sorted(source_dir.rglob("*.mp3")):
         if not item.is_file():
@@ -171,6 +174,7 @@ def build_audio_manifest(source_dir: Path, version: str) -> bytes:
         durations_ms[rel_path] = mp3_duration_ms(item)
 
     manifest = {
+        **(metadata or {}),
         "version": version,
         "unit": "ms",
         "durations_ms": durations_ms,
@@ -178,7 +182,7 @@ def build_audio_manifest(source_dir: Path, version: str) -> bytes:
     return (json.dumps(manifest, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
 
 
-def add_source_tree(fs: LittleFS, source_dir: Path) -> tuple[int, int]:
+def add_source_tree(fs: LittleFS, source_dir: Path, metadata=None) -> tuple[int, int]:
     file_count = 0
     skipped_count = 0
 
@@ -206,7 +210,7 @@ def add_source_tree(fs: LittleFS, source_dir: Path) -> tuple[int, int]:
         file_count += 1
 
     with fs.open(AUDIO_MANIFEST_NAME, "wb") as dest:
-        dest.write(build_audio_manifest(source_dir, DEFAULT_MANIFEST_VERSION))
+        dest.write(build_audio_manifest(source_dir, DEFAULT_MANIFEST_VERSION, metadata))
     file_count += 1
 
     return file_count, skipped_count
@@ -218,6 +222,7 @@ def build_audiofs(
     fs_size: int,
     block_size: int,
     littlefs_version: str,
+    metadata=None,
 ) -> tuple[int, int]:
     if not source_dir.is_dir():
         raise FileNotFoundError(f"audio source directory not found: {source_dir}")
@@ -243,7 +248,7 @@ def build_audiofs(
     fs.format()
     fs.mount()
 
-    file_count, skipped_count = add_source_tree(fs, source_dir)
+    file_count, skipped_count = add_source_tree(fs, source_dir, metadata)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_bytes(fs.context.buffer)
@@ -271,7 +276,7 @@ def main() -> int:
         "--output",
         "-o",
         type=Path,
-        help=f"Output image path, default: build/<variant>/{DEFAULT_IMAGE_NAME}",
+        help=f"Output image path, default: build/<backend>/<variant>/{DEFAULT_IMAGE_NAME}",
     )
     parser.add_argument(
         "--fs-size",
@@ -290,23 +295,45 @@ def main() -> int:
         default=DEFAULT_LITTLEFS_VERSION,
         help=f"LittleFS disk version, default: {DEFAULT_LITTLEFS_VERSION}",
     )
+    parser.add_argument("--backend", choices=BACKENDS, default=None,
+                        help="Audio set (default: chatterbox, or inferred from -omnivoice ID)")
     args = parser.parse_args()
 
     repo_root = args.root.resolve()
-    source_dir = repo_root / args.variant
-    output_path = args.output or (repo_root / "build" / args.variant / DEFAULT_IMAGE_NAME)
+    backend = args.backend or ("omnivoice" if args.variant.endswith("-omnivoice") else "chatterbox")
+    relative_dir = voice_directory(args.variant, backend)
+    source_dir = repo_root / relative_dir
+    output_path = args.output or (repo_root / "build" / relative_dir / DEFAULT_IMAGE_NAME)
     if not output_path.is_absolute():
         output_path = (Path.cwd() / output_path).resolve()
 
     try:
-        file_count, skipped_count = build_audiofs(
-            source_dir=source_dir,
-            output_path=output_path,
-            fs_size=args.fs_size,
-            block_size=args.block_size,
-            littlefs_version=args.littlefs_version,
-        )
-    except (OSError, ValueError) as exc:
+        variant = relative_dir.name
+        package = json.loads((repo_root / "audio-package.json").read_text())
+        metadata = {"id": variant + ("-omnivoice" if backend == "omnivoice" else ""),
+                    "backend": backend, "package_version": package["version"]}
+        with tempfile.TemporaryDirectory(prefix="smartrosary-device-audio-") as temporary:
+            packaged_source = source_dir
+            if not source_dir.is_dir():
+                raise FileNotFoundError(f"audio source directory not found: {source_dir}")
+            if backend == "omnivoice":
+                packaged_source = Path(temporary)
+                for clip in sorted(source_dir.glob("*.mp3")):
+                    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                                    "-i", str(clip), "-map_metadata", "-1", "-ac", "1",
+                                    "-ar", "24000", "-codec:a", "libmp3lame", "-b:a", "32k",
+                                    str(packaged_source / clip.name)], check=True)
+            if not list(packaged_source.glob("*.mp3")):
+                raise ValueError(f"no MP3 clips in {source_dir}")
+            file_count, skipped_count = build_audiofs(
+                source_dir=packaged_source,
+                output_path=output_path,
+                fs_size=args.fs_size,
+                block_size=args.block_size,
+                littlefs_version=args.littlefs_version,
+                metadata=metadata,
+            )
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"build failed: {exc}", file=sys.stderr)
         return 1
 

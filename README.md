@@ -11,30 +11,24 @@ audio LittleFS partition.
 - `mystery-prefix.json` contains language-specific text used to prefix mystery title audio.
 - `replace-for-audio.json` contains language-specific text replacements applied before TTS.
 - `audio-package.json` records the current published audio package version used by the preview page.
-- `generate_audio.py` generates raw MP3 files through the local Chatterbox API
+- `generate_audio.py` generates raw MP3 files through the local Chatterbox or OmniVoice API
   and postprocesses them into final voice folders.
-- `pl-florian/` and `pl-seraphina/` contain generated Polish MP3s using the German multilingual voice references.
-- `de-florian/` and `de-seraphina/` contain generated German MP3s using those same voice references.
-- `en-florian/` and `en-seraphina/` contain generated English MP3s using those same voice references.
-- `es-florian/` and `es-seraphina/` contain generated Spanish MP3s using those same voice references.
-- `fr-florian/` and `fr-seraphina/` contain generated French MP3s using those same voice references.
-- `pt-florian/` and `pt-seraphina/` contain generated Portuguese MP3s using those same voice references.
-- `it-florian/` and `it-seraphina/` contain generated Italian MP3s using those same voice references when generated.
-- `la-florian/` and `la-seraphina/` contain generated Latin MP3s using those same voice references when generated.
+- `chatterbox/<language>-<speaker>/` contains Chatterbox MP3s.
+- `omnivoice/<language>-<speaker>/` contains the matching OmniVoice MP3s.
+- Each backend has eight languages (`pl`, `en`, `de`, `es`, `fr`, `it`, `pt`, `la`),
+  two speakers (`florian`, `seraphina`), and 42 clips per voice.
 
-Generated MP3 files are placed directly in each voice directory:
+Examples:
 
 ```text
-en-seraphina/010.mp3
-en-seraphina/020.mp3
-en-seraphina/021.mp3
-...
+chatterbox/en-seraphina/010.mp3
+omnivoice/en-seraphina/010.mp3
 ```
 
 The firmware filesystem image packages one selected voice directory, so MP3
 paths on the device are generic root paths such as `/010.mp3` and `/020.mp3`.
 Raw Chatterbox outputs are kept outside those packageable folders under
-`raw/<voice-variant>/`, for example `raw/en-seraphina/010.mp3`, so they can be
+`raw/chatterbox/<voice-variant>/`, for example `raw/chatterbox/en-seraphina/010.mp3`, so they can be
 inspected and reused for another cleanup pass without calling Chatterbox again.
 
 ## Clip Map
@@ -173,6 +167,91 @@ omits a word while reading repeated text. The raw cache for such a clip contains
 the single spoken source and a hidden repeat marker, so regenerate repeated clips
 once without `--clean-only` after changing this behavior or changing their text.
 
+## OmniVoice Settings
+
+[OmniVoice](https://github.com/k2-fsa/OmniVoice) is an optional backend using the
+upstream Gradio demo API. The default server is `http://192.168.3.201:8005`;
+override it with `--api-url`. Chatterbox remains the default backend.
+No additional Python packages are required. `ffmpeg` is required to convert
+OmniVoice's WAV response to MP3, even with `--raw-only` or cleanup disabled.
+
+Generate a female voice-design preview in a separate output directory:
+
+```sh
+./generate_audio.py en-seraphina --backend omnivoice \
+  --omnivoice-mode design --omnivoice-gender female --only 090 \
+  --output-dir build/omnivoice-preview
+```
+
+This writes `build/omnivoice-preview/omnivoice/en-seraphina/090.mp3`. The target selects
+texts and the output folder; voice design does not reproduce the named
+Chatterbox speaker. Design can vary between clips. Use cloning with a consistent
+reference for a stable speaker across a prayer package:
+
+```sh
+./generate_audio.py en-seraphina --backend omnivoice \
+  --reference-audio /path/to/reference.wav \
+  --reference-text "The words spoken in the reference recording." \
+  --only 090 --output-dir build/omnivoice-preview
+```
+
+Cloning is the default OmniVoice mode and requires a local reference file.
+The reference is uploaded to the selected OmniVoice server once per variant.
+Omit `--reference-text` to use the server's ASR, when available. Chatterbox
+`predefined_voice_id` files are not automatically available on OmniVoice.
+
+OmniVoice raw MP3s and repeat markers live in `raw/omnivoice/<language>-<speaker>/`;
+Chatterbox keeps `raw/chatterbox/<language>-<speaker>/`. `--raw-dir` changes the cache root. Cleanup
+and repeated-sentence assembly work with both backends. Rerun cleanup offline:
+
+```sh
+./generate_audio.py en-seraphina --backend omnivoice --clean-only \
+  --only 090 --output-dir build/omnivoice-preview
+```
+
+Without `--output-dir`, generation writes to `<backend>/<language>-<speaker>/`
+beside the text JSON. The `-omnivoice` suffix in public variant IDs is omitted
+from the physical voice directory. Backend overrides select the matching backend
+folder. For another OmniVoice package, add a new voice entry:
+
+```json
+"en-omnivoice": {
+  "texts": "en",
+  "language": "english",
+  "voice": "OmniVoice reference voice",
+  "backend": "omnivoice",
+  "omnivoice": {
+    "mode": "clone",
+    "reference_audio": "raw/references/speaker.wav",
+    "reference_text": "The words spoken in the reference recording.",
+    "num_step": 32,
+    "guidance_scale": 2.0,
+    "speed": 1.0
+  }
+}
+```
+
+JSON reference paths are relative to `basic-prayer-texts.json`; CLI reference
+paths are relative to the current directory. `./generate_audio.py en-omnivoice`
+then selects OmniVoice automatically. `--backend` overrides per-voice settings.
+The `omnivoice` object also accepts `language`, `duration`, `denoise`,
+`preprocess_prompt`, `postprocess_output`, and cloning `instruct`. Design mode
+accepts `gender`, `age`, `pitch`, `style`, `accent`, and `dialect`, using the
+English labels from the server's dropdowns (for example `female` or `low pitch`).
+Defaults come from the running server. Chatterbox sampling options are not sent
+to OmniVoice; configure its generation options separately in `omnivoice`.
+
+Language hints use the server's full language names. Existing `tts_language`
+overrides are honored, including the Italian hint for Latin variants. An
+unsupported language fails explicitly; set `omnivoice.language` to a supported
+name or `Auto` to use server language detection.
+
+Run the offline backend and generator regression tests:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
 ## Chatterbox Settings
 
 Audio generation requires a running
@@ -185,7 +264,7 @@ Current voice variants use the German multilingual references
 `de-DE-SeraphinaMultilingualNeural.wav`.
 
 `generate_audio.py` calls the Chatterbox `/tts` endpoint and writes the returned
-MP3 bytes to `raw/<voice-variant>/`. Unless `--raw-only` is used, it then
+MP3 bytes to `raw/chatterbox/<voice-variant>/`. Unless `--raw-only` is used, it then
 postprocesses that raw file into the selected final voice directory. For Polish,
 German, English, Spanish, French, Italian, and Portuguese voices, it also reads
 non-empty `mT1`..`mT5` and `m11`..`m55` mystery strings from
@@ -284,6 +363,49 @@ Example:
 The generator expands a language key to all matching voice variants. For
 example, `./generate_audio.py en` generates every `en-*` voice.
 
+## Build Both Audio Sets
+
+Every language has paired Chatterbox and OmniVoice variants. Existing IDs such as
+`en-seraphina` select Chatterbox; `en-seraphina-omnivoice` selects the matching
+OmniVoice clone. The OmniVoice configuration references `030.mp3` from the
+matching Chatterbox voice and its transcript, so generate Chatterbox first when
+starting from an empty checkout. The committed Chatterbox folders already
+provide these references.
+
+Generate or resume the full eight-language catalogue with the configured
+backend for each voice:
+
+```sh
+./generate_audio.py pl en de es fr it pt la --skip-existing --postprocess-tool ffmpeg
+node scripts/build-pages-data.mjs --site-dir=_site
+```
+
+`--skip-existing` preserves non-empty final MP3s (or raw MP3s with `--raw-only`).
+Omit it, or remove a selected output first, when text or generation settings
+change. For an individual set, pass its exact variant ID:
+
+```sh
+./generate_audio.py en-seraphina --skip-existing
+./generate_audio.py en-seraphina-omnivoice --skip-existing
+```
+
+The page has an **Audio set** selector with **Chatterbox** and **OmniVoice**.
+Switching sets preserves the selected language and speaker when available,
+stops existing playback, and limits the voice list to the selected set. The
+selection persists locally and in `?backend=chatterbox` or `?backend=omnivoice`
+links alongside `lang`, `voice`, and `ui`. Old voice links continue to work.
+Only variants with generated MP3s appear. Each manifest variant carries
+`backend` and `speakerId`; published MP3 paths remain distinct between sets.
+The Pages build copies `scripts/audio-selection.mjs` and all generated variant
+folders under `chatterbox/` and `omnivoice/`.
+
+Validate backend selection and generation:
+
+```sh
+python3 -m unittest discover -s tests -v
+node --test tests/*.test.mjs
+```
+
 ## Audio Preview Page
 
 The repository includes a static GitHub Pages preview at `index.html`. It uses
@@ -333,11 +455,13 @@ pronunciation when the TTS service does not accept a native Latin hint.
 
 ## Firmware Packaging
 
-The firmware repo selects the audio directory with `custom_audio_language` in
+The firmware repo selects the audio directory with `custom_audio_backend` and
+`custom_audio_language` in
 `platformio.ini`.
 
 ```ini
 custom_audio_data_dir = /Users/lech/Projects/smartrosary-audio
+custom_audio_backend = omnivoice
 custom_audio_language = en-seraphina
 ```
 
@@ -350,7 +474,7 @@ Build the ESP32-S3 filesystem image from the firmware repo:
 This creates `audio-rosary.bin` from the selected voice directory and flashes it
 to the S3 `audio-rosary` partition when using `uploadfs`. Firmware build outputs keep
 the image under the selected voice subdirectory, for example
-`.pio/build/esp32-s3-touch-amoled-1-75/en-seraphina/audio-rosary.bin`.
+`.pio/build/esp32-s3-touch-amoled-1-75/omnivoice/en-seraphina/audio-rosary.bin`.
 The image also contains a generated `/audio-manifest.json` file (version `"1.1"`) with MP3
 durations in milliseconds so firmware auto-play countdowns do not need to scan
 MP3 frames at runtime.
@@ -375,6 +499,9 @@ Build a specific voice variant:
 ```sh
 ./build_audiofs.py en-seraphina
 ./build_audiofs.py en-florian
+./build_audiofs.py en-seraphina --backend omnivoice
+# The public ID works too:
+./build_audiofs.py en-seraphina-omnivoice
 ```
 
 Write to a custom output path:
@@ -386,10 +513,38 @@ Write to a custom output path:
 The default output is:
 
 ```text
-build/<voice-variant>/audio-rosary.bin
+build/<backend>/<language>-<speaker>/audio-rosary.bin
 ```
 
 The script uses the Python `littlefs` package. If the system Python does not
 have it installed, the script automatically re-runs with PlatformIO's Python at
 `~/.platformio/penv/bin/python`, which is the same environment used by the
 firmware build.
+
+OmniVoice device images encode temporary copies at 32 kbit/s, mono, 24 kHz so all
+42 clips fit the existing `0x134000` partition. Source and preview MP3s retain
+their original quality; Chatterbox clips are packaged unchanged. The embedded
+duration manifest describes the packaged clips and includes `id`, `backend`, and
+`package_version` alongside the existing version `1.1` duration format.
+
+After building every desired variant, export all configured packages to the
+installer (the script checks all source images before copying):
+
+```sh
+python3 - <<'PYTHON'
+import json, subprocess
+for variant in json.load(open('basic-prayer-texts.json'))['voices']:
+    subprocess.run(['./build_audiofs.py', variant], check=True)
+PYTHON
+python3 scripts/export-installer-audio.py ../smartrosary-web-installer
+```
+
+The export writes `audio/<backend>/<language>-<speaker>/audio-rosary.bin` and
+updates `audio/manifest.json` with stable IDs, backend/speaker metadata, sizes,
+and SHA-256 hashes. Previously exported flat package paths are removed. Publish
+the installer and preview alongside the new source layout. Existing Chatterbox
+IDs and OmniVoice `-omnivoice` IDs remain valid; direct old MP3/bin URLs move.
+
+`replace-for-audio.json` remains shared by both synthesis backends and is applied
+to mystery text after prefixes, before TTS. Reorganizing or packaging existing
+clips does not regenerate speech or reapply text replacements.

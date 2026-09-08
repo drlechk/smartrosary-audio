@@ -164,7 +164,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "florian"
     },
     "pl-seraphina": {
       "texts": "pl",
@@ -176,7 +178,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "seraphina"
     },
     "de-florian": {
       "texts": "de",
@@ -188,7 +192,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "florian"
     },
     "de-seraphina": {
       "texts": "de",
@@ -200,7 +206,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "seraphina"
     },
     "en-florian": {
       "texts": "en",
@@ -212,7 +220,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "florian"
     },
     "en-seraphina": {
       "texts": "en",
@@ -224,7 +234,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "seraphina"
     },
     "es-florian": {
       "texts": "es",
@@ -236,7 +248,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "florian"
     },
     "es-seraphina": {
       "texts": "es",
@@ -248,7 +262,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "seraphina"
     },
     "fr-florian": {
       "texts": "fr",
@@ -260,7 +276,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "florian"
     },
     "fr-seraphina": {
       "texts": "fr",
@@ -272,7 +290,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "seraphina"
     },
     "pt-florian": {
       "texts": "pt",
@@ -284,7 +304,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "florian"
     },
     "pt-seraphina": {
       "texts": "pt",
@@ -296,7 +318,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "seraphina"
     },
     "it-florian": {
       "texts": "it",
@@ -308,7 +332,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "florian"
     },
     "it-seraphina": {
       "texts": "it",
@@ -320,7 +346,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "seraphina"
     },
     "la-florian": {
       "texts": "la",
@@ -333,7 +361,9 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "florian"
     },
     "la-seraphina": {
       "texts": "la",
@@ -346,7 +376,251 @@
       "cfg_weight": 0.35,
       "speed_factor": 1,
       "chunk_size": 240,
-      "output_format": "mp3"
+      "output_format": "mp3",
+      "backend": "chatterbox",
+      "speaker_id": "seraphina"
+    },
+    "pl-florian-omnivoice": {
+      "texts": "pl",
+      "language": "polish",
+      "voice": "Florian Multilingual",
+      "speaker_id": "florian",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/pl-florian/030.mp3",
+        "reference_text": "Zdrowaś Maryjo, łaski pełna, Pan z Tobą. Błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego Jezus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "pl-seraphina-omnivoice": {
+      "texts": "pl",
+      "language": "polish",
+      "voice": "Seraphina Multilingual",
+      "speaker_id": "seraphina",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/pl-seraphina/030.mp3",
+        "reference_text": "Zdrowaś Maryjo, łaski pełna, Pan z Tobą. Błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego Jezus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "de-florian-omnivoice": {
+      "texts": "de",
+      "language": "german",
+      "voice": "Florian Multilingual",
+      "speaker_id": "florian",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/de-florian/030.mp3",
+        "reference_text": "Gegrüßet seist du, Maria, voll der Gnade, der Herr ist mit dir. Du bist gebenedeit unter den Frauen, und gebenedeit ist die Frucht deines Leibes, Jesus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "de-seraphina-omnivoice": {
+      "texts": "de",
+      "language": "german",
+      "voice": "Seraphina Multilingual",
+      "speaker_id": "seraphina",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/de-seraphina/030.mp3",
+        "reference_text": "Gegrüßet seist du, Maria, voll der Gnade, der Herr ist mit dir. Du bist gebenedeit unter den Frauen, und gebenedeit ist die Frucht deines Leibes, Jesus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "en-florian-omnivoice": {
+      "texts": "en",
+      "language": "english",
+      "voice": "Florian Multilingual",
+      "speaker_id": "florian",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/en-florian/030.mp3",
+        "reference_text": "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "en-seraphina-omnivoice": {
+      "texts": "en",
+      "language": "english",
+      "voice": "Seraphina Multilingual",
+      "speaker_id": "seraphina",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/en-seraphina/030.mp3",
+        "reference_text": "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "es-florian-omnivoice": {
+      "texts": "es",
+      "language": "spanish",
+      "voice": "Florian Multilingual",
+      "speaker_id": "florian",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/es-florian/030.mp3",
+        "reference_text": "Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "es-seraphina-omnivoice": {
+      "texts": "es",
+      "language": "spanish",
+      "voice": "Seraphina Multilingual",
+      "speaker_id": "seraphina",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/es-seraphina/030.mp3",
+        "reference_text": "Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "fr-florian-omnivoice": {
+      "texts": "fr",
+      "language": "french",
+      "voice": "Florian Multilingual",
+      "speaker_id": "florian",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/fr-florian/030.mp3",
+        "reference_text": "Je vous salue, Marie, pleine de grâce. Le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "fr-seraphina-omnivoice": {
+      "texts": "fr",
+      "language": "french",
+      "voice": "Seraphina Multilingual",
+      "speaker_id": "seraphina",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/fr-seraphina/030.mp3",
+        "reference_text": "Je vous salue, Marie, pleine de grâce. Le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "pt-florian-omnivoice": {
+      "texts": "pt",
+      "language": "portuguese",
+      "voice": "Florian Multilingual",
+      "speaker_id": "florian",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/pt-florian/030.mp3",
+        "reference_text": "Avé Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "pt-seraphina-omnivoice": {
+      "texts": "pt",
+      "language": "portuguese",
+      "voice": "Seraphina Multilingual",
+      "speaker_id": "seraphina",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/pt-seraphina/030.mp3",
+        "reference_text": "Avé Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "it-florian-omnivoice": {
+      "texts": "it",
+      "language": "italian",
+      "voice": "Florian Multilingual",
+      "speaker_id": "florian",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/it-florian/030.mp3",
+        "reference_text": "Ave Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne, e benedetto è il frutto del tuo seno, Gesù.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "it-seraphina-omnivoice": {
+      "texts": "it",
+      "language": "italian",
+      "voice": "Seraphina Multilingual",
+      "speaker_id": "seraphina",
+      "backend": "omnivoice",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/it-seraphina/030.mp3",
+        "reference_text": "Ave Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne, e benedetto è il frutto del tuo seno, Gesù.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "la-florian-omnivoice": {
+      "texts": "la",
+      "language": "latin",
+      "voice": "Florian Multilingual",
+      "speaker_id": "florian",
+      "backend": "omnivoice",
+      "tts_language": "italian",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/la-florian/030.mp3",
+        "reference_text": "Ave, María, grátia plena, Dóminus tecum. Benedícta tu in muliéribus, et benedíctus fructus ventris tui, Iesus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
+    },
+    "la-seraphina-omnivoice": {
+      "texts": "la",
+      "language": "latin",
+      "voice": "Seraphina Multilingual",
+      "speaker_id": "seraphina",
+      "backend": "omnivoice",
+      "tts_language": "italian",
+      "omnivoice": {
+        "mode": "clone",
+        "reference_audio": "chatterbox/la-seraphina/030.mp3",
+        "reference_text": "Ave, María, grátia plena, Dóminus tecum. Benedícta tu in muliéribus, et benedíctus fructus ventris tui, Iesus.",
+        "num_step": 32,
+        "guidance_scale": 2.0,
+        "speed": 1.0
+      }
     }
   }
 }

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from audio_layout import voice_directory
+
 import argparse
 import json
 import re
@@ -13,6 +15,8 @@ import tempfile
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+from omnivoice_tts import DEFAULT_OMNIVOICE_URL, OmniVoiceClient
 
 
 DEFAULT_API_URL = "http://192.168.3.201:8004"
@@ -676,6 +680,8 @@ def generate_variant(
     only: set[str],
     *,
     raw_root: Path,
+    backend: str = "chatterbox",
+    skip_existing: bool = False,
     clean_only: bool,
     raw_only: bool,
     postprocess_tool: str,
@@ -689,13 +695,20 @@ def generate_variant(
     if not isinstance(texts, dict) or not texts:
         raise ValueError(f"{variant_key}: missing texts")
 
-    output_dir = root / variant_key
+    output_dir = root / voice_directory(variant_key, backend)
     output_dir.mkdir(parents=True, exist_ok=True)
-    raw_dir = raw_root / variant_key
+    raw_dir = raw_root / voice_directory(variant_key, backend)
     raw_dir.mkdir(parents=True, exist_ok=True)
+
+    omnivoice = None
 
     for clip_id in sorted(texts):
         if only and clip_id not in only:
+            continue
+
+        existing_path = (raw_dir if raw_only else output_dir) / f"{clip_id}.mp3"
+        if skip_existing and existing_path.is_file() and existing_path.stat().st_size > 0:
+            print(f"[skip] {variant_key}/{clip_id}.mp3", flush=True)
             continue
 
         text = texts[clip_id]
@@ -708,7 +721,7 @@ def generate_variant(
         payload = {
             "text": tts_text,
             "voice_mode": "predefined",
-            "predefined_voice_id": config["predefined_voice_id"],
+            "predefined_voice_id": config.get("predefined_voice_id"),
             "output_format": config.get("output_format", "mp3"),
             "split_text": True,
             "chunk_size": config.get("chunk_size"),
@@ -726,7 +739,7 @@ def generate_variant(
         output_path = output_dir / f"{clip_id}.mp3"
         if clean_only:
             if not raw_path.exists():
-                raise FileNotFoundError(f"raw Chatterbox file not found: {raw_path}")
+                raise FileNotFoundError(f"raw TTS file not found: {raw_path}")
             if repeat_plan is not None:
                 source_text, repeat_count = repeat_plan
                 validate_repeat_marker(
@@ -736,8 +749,18 @@ def generate_variant(
                     raw_path=raw_path,
                 )
         else:
-            print(f"[tts:raw] {variant_key}/{clip_id}.mp3 voice={config.get('voice', config['predefined_voice_id'])}")
-            raw_path.write_bytes(post_tts(api_url, payload))
+            print(f"[tts:raw:{backend}] {variant_key}/{clip_id}.mp3 voice={config.get('voice', variant_key)}")
+            if backend == "omnivoice":
+                if omnivoice is None:
+                    language = config.get("tts_language", config.get("language", variant_language(variant_key)))
+                    language = {code: name for name, code in LANGUAGE_ALIASES.items()}.get(language, language)
+                    omnivoice = OmniVoiceClient(api_url, config.get("omnivoice", {}), language, root=root, ffmpeg=ffmpeg)
+                audio = omnivoice.generate(tts_text)
+            else:
+                if not config.get("predefined_voice_id"):
+                    raise ValueError(f"{variant_key}: Chatterbox requires predefined_voice_id")
+                audio = post_tts(api_url, payload)
+            raw_path.write_bytes(audio)
             if repeat_plan is not None:
                 source_text, repeat_count = repeat_plan
                 write_repeat_marker(repeat_marker_path, source_text=source_text, repeat_count=repeat_count)
@@ -783,7 +806,14 @@ def main() -> int:
         nargs="*",
         help="Voice variants or language groups to generate, e.g. en-florian en-seraphina or en",
     )
-    parser.add_argument("--api-url", default=DEFAULT_API_URL)
+    parser.add_argument("--skip-existing", action="store_true", help="Resume generation, preserving existing non-empty output MP3s")
+    parser.add_argument("--backend", choices=("chatterbox", "omnivoice"), help="Override the per-voice backend (default: chatterbox)")
+    parser.add_argument("--api-url", help="TTS server URL (Chatterbox: port 8004; OmniVoice: port 8005)")
+    parser.add_argument("--omnivoice-mode", choices=("clone", "design"))
+    parser.add_argument("--reference-audio", type=Path, help="Local voice-cloning reference audio for OmniVoice")
+    parser.add_argument("--reference-text", help="Transcript of the reference audio (otherwise server ASR is used)")
+    parser.add_argument("--omnivoice-gender", choices=("auto", "male", "female"), help="Voice design gender")
+    parser.add_argument("--output-dir", type=Path, help="Root for final voice folders (default: text JSON directory)")
     parser.add_argument(
         "--language",
         "-l",
@@ -797,7 +827,7 @@ def main() -> int:
     parser.add_argument("--replace-for-audio", type=Path, default=DEFAULT_REPLACE_FOR_AUDIO)
     parser.add_argument("--mystery-prefix", type=Path, default=DEFAULT_MYSTERY_PREFIX)
     parser.add_argument("--raw-dir", type=Path, default=Path(DEFAULT_RAW_DIR))
-    parser.add_argument("--raw-only", action="store_true", help="Generate raw Chatterbox MP3s only")
+    parser.add_argument("--raw-only", action="store_true", help="Generate raw TTS MP3s only")
     parser.add_argument("--clean-only", action="store_true", help="Rebuild final MP3s from existing raw files without TTS")
     parser.add_argument(
         "--postprocess-tool",
@@ -833,7 +863,23 @@ def main() -> int:
     try:
         variants = expand_targets(targets, voices)
         for variant_key in variants:
-            voice_config = voices[variant_key]
+            voice_config = dict(voices[variant_key])
+            backend = args.backend or voice_config.get("backend", "chatterbox")
+            if backend not in ("chatterbox", "omnivoice"):
+                raise ValueError(f"{variant_key}: unsupported backend {backend!r}")
+            settings = dict(voice_config.get("omnivoice", {}))
+            for key, value in {"mode": args.omnivoice_mode, "reference_audio": args.reference_audio,
+                               "reference_text": args.reference_text, "gender": args.omnivoice_gender}.items():
+                if value is not None:
+                    settings[key] = str(value)
+            # Resolve CLI paths from the shell; JSON reference paths are relative to the config.
+            if args.reference_audio is not None:
+                settings["reference_audio"] = str(args.reference_audio.expanduser().resolve())
+            if settings.get("reference_audio"):
+                reference = Path(settings["reference_audio"]).expanduser()
+                settings["reference_audio"] = str(reference if reference.is_absolute() else root / reference)
+            voice_config["omnivoice"] = settings
+            api_url = args.api_url or (DEFAULT_OMNIVOICE_URL if backend == "omnivoice" else DEFAULT_API_URL)
             texts = resolve_texts(config, variant_key, voice_config)
             language_key = variant_language(variant_key)
             audio_language_texts = load_audio_language_texts(args.audio_languages_dir, language_key)
@@ -852,13 +898,15 @@ def main() -> int:
                 **texts,
             }
             generate_variant(
-                args.api_url,
-                root,
+                api_url,
+                args.output_dir.resolve() if args.output_dir else root,
                 variant_key,
                 voice_config,
                 texts,
                 set(args.only),
                 raw_root=raw_root,
+                backend=backend,
+                skip_existing=args.skip_existing,
                 clean_only=args.clean_only,
                 raw_only=args.raw_only,
                 postprocess_tool=args.postprocess_tool,
