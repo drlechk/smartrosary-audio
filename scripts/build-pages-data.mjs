@@ -1,6 +1,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { BACKENDS } from './audio-selection.mjs';
+import { readAudioEncoding } from './audio-encoding.mjs';
 
 const repoRoot = path.resolve(new URL('..', import.meta.url).pathname);
 const textsPath = path.join(repoRoot, 'basic-prayer-texts.json');
@@ -538,19 +539,24 @@ async function build() {
     publicVoiceIds.push(relativeDir);
 
     const audioTexts = await getAudioLanguageTexts(languageCode);
-    const clips = await Promise.all(files.map(async (fileName) => {
-      const id = path.basename(fileName, '.mp3');
-      const stat = await fs.stat(path.join(voiceDir, fileName));
-      return {
-        id,
-        file: `${relativeDir}/${fileName}`,
-        title: getClipTitle(id, languageCode),
-        group: getClipGroup(id, languageCode),
-        text: basic.texts?.[languageCode]?.[id] || audioTexts[id] || '',
-        sources: getClipSources(id, languageCode),
-        bytes: stat.size
-      };
-    }));
+    const clips = [];
+    // Bound ffprobe processes while retaining the existing clip order.
+    for (let offset = 0; offset < files.length; offset += 4) {
+      clips.push(...await Promise.all(files.slice(offset, offset + 4).map(async (fileName) => {
+        const id = path.basename(fileName, '.mp3');
+        const stat = await fs.stat(path.join(voiceDir, fileName));
+        return {
+          id,
+          file: `${relativeDir}/${fileName}`,
+          title: getClipTitle(id, languageCode),
+          group: getClipGroup(id, languageCode),
+          text: basic.texts?.[languageCode]?.[id] || audioTexts[id] || '',
+          sources: getClipSources(id, languageCode),
+          bytes: stat.size,
+          encoding: await readAudioEncoding(path.join(voiceDir, fileName))
+        };
+      })));
+    }
 
     if (!languages.has(languageCode)) {
       languages.set(languageCode, {

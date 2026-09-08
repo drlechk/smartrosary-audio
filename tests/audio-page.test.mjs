@@ -9,15 +9,19 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1]
   .replace(/import \{ selectAudio \} from '[^']+';/, '');
 
-async function loadPage(search) {
+async function loadPage(search, includeEncoding = true) {
   const nodes = new Map();
   let pauses = 0;
+  const audio = {
+    duration: 65, dataset: { bytes: '100' }, nextElementSibling: { textContent: '' }, listeners: {},
+    pause() { pauses++; }, addEventListener(event, handler) { this.listeners[event] = handler; }
+  };
   function node(id) {
     if (!nodes.has(id)) nodes.set(id, {
       value: '', innerHTML: '', textContent: '', listeners: {},
       classList: { add() {} }, setAttribute() {},
       addEventListener(event, handler) { this.listeners[event] = handler; },
-      querySelectorAll() { return id === 'clipList' ? [{ pause() { pauses++; }, addEventListener() {} }] : []; }
+      querySelectorAll() { return id === 'clipList' ? [audio] : []; }
     });
     return nodes.get(id);
   }
@@ -26,7 +30,8 @@ async function loadPage(search) {
       ['florian', 'seraphina'].map((speakerId) => ({
         id: `${code}-${speakerId}${backend === 'omnivoice' ? '-omnivoice' : ''}`,
         voice: speakerId, speakerId, backend, version: '1.4', clipCount: 1,
-        clips: [{ id: '010', file: `${backend}/${code}-${speakerId}/010.mp3`, title: 'Creed', text: 'Test prayer', group: 'Rosary', bytes: 100 }]
+        clips: [{ id: '010', file: `${backend}/${code}-${speakerId}/010.mp3`, title: 'Creed', text: 'Test prayer', group: 'Rosary', bytes: 100,
+          ...(includeEncoding ? { encoding: { codec: 'mp3', bitRate: backend === 'omnivoice' ? 67557 : 32000, sampleRate: 24000, channels: 1 } } : {}) } ]
       })))
   })) };
   const stored = new Map();
@@ -41,7 +46,7 @@ async function loadPage(search) {
   });
   vm.runInContext(script, context);
   await new Promise(setImmediate);
-  return { node, stored, url: () => url, pauses: () => pauses };
+  return { node, stored, audio, url: () => url, pauses: () => pauses };
 }
 
 test('page switches backend, speaker, language, URL and playback together', async () => {
@@ -64,4 +69,22 @@ test('OmniVoice deep link renders its audio on the first load', async () => {
   const page = await loadPage('?lang=pl&voice=pl-florian-omnivoice');
   assert.equal(page.node('backendControl').value, 'omnivoice');
   assert.match(page.node('clipList').innerHTML, /src="omnivoice\/pl-florian\/010.mp3"/);
+});
+
+
+test('encoding follows the selected source and survives loaded duration metadata', async () => {
+  const page = await loadPage('?ui=en&lang=en&voice=en-seraphina');
+  assert.match(page.node('clipList').innerHTML, /MP3 · 32 kb\/s · 24 kHz · Mono/);
+  page.node('backendControl').listeners.change({ target: { value: 'omnivoice' } });
+  assert.match(page.node('clipList').innerHTML, /MP3 · 67.6 kb\/s · 24 kHz · Mono/);
+  assert.match(page.node('clipList').innerHTML, /class="clip-meta">100 B<\/p>\s*<p class="clip-meta clip-encoding"/);
+  page.audio.listeners.loadedmetadata();
+  assert.equal(page.audio.nextElementSibling.textContent, '1:05 · 100 B');
+  assert.match(page.node('clipList').innerHTML, /MP3 · 67.6 kb\/s · 24 kHz · Mono/);
+});
+
+test('older manifests still render without invented encoding values', async () => {
+  const page = await loadPage('?ui=en&lang=en&voice=en-seraphina', false);
+  assert.equal(page.node('error').textContent, '');
+  assert.doesNotMatch(page.node('clipList').innerHTML, /class="clip-meta clip-encoding"/);
 });

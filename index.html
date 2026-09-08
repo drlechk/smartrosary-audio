@@ -465,6 +465,9 @@
       const DEFAULT_LANGUAGE = 'pl';
       const strings = {
         en: {
+          encodingLabel: 'MP3 encoding',
+          mono: 'Mono',
+          stereo: 'Stereo',
           title: 'Smart Rosary Audio',
           description: 'Smart Rosary audio preview page with supported language and voice MP3 files.',
           headline: 'Smart Rosary Audio',
@@ -491,6 +494,9 @@
           deployLabel: 'Last deploy'
         },
         pl: {
+          encodingLabel: 'Kodowanie MP3',
+          mono: 'Mono',
+          stereo: 'Stereo',
           title: 'Smart Rosary Audio',
           description: 'Podgląd audio Smart Rosary z obsługiwanymi językami, głosami i plikami MP3.',
           headline: 'Smart Rosary Audio',
@@ -517,6 +523,9 @@
           deployLabel: 'Ostatnie wdrożenie'
         },
         de: {
+          encodingLabel: 'MP3-Kodierung',
+          mono: 'Mono',
+          stereo: 'Stereo',
           title: 'Smart Rosary Audio',
           description: 'Smart-Rosary-Audiovorschau mit unterstützten Sprachen, Stimmen und MP3-Dateien.',
           headline: 'Smart Rosary Audio',
@@ -543,6 +552,9 @@
           deployLabel: 'Letztes Deployment'
         },
         fr: {
+          encodingLabel: 'Encodage MP3',
+          mono: 'Mono',
+          stereo: 'Stéréo',
           title: 'Smart Rosary Audio',
           description: 'Aperçu audio Smart Rosary avec langues, voix et fichiers MP3 pris en charge.',
           headline: 'Smart Rosary Audio',
@@ -569,6 +581,9 @@
           deployLabel: 'Dernier déploiement'
         },
         es: {
+          encodingLabel: 'Codificación MP3',
+          mono: 'Mono',
+          stereo: 'Estéreo',
           title: 'Smart Rosary Audio',
           description: 'Vista previa de audio de Smart Rosary con idiomas, voces y archivos MP3 compatibles.',
           headline: 'Smart Rosary Audio',
@@ -595,6 +610,9 @@
           deployLabel: 'Último despliegue'
         },
         pt: {
+          encodingLabel: 'Codificação MP3',
+          mono: 'Mono',
+          stereo: 'Estéreo',
           title: 'Smart Rosary Audio',
           description: 'Pré-visualização de áudio do Smart Rosary com idiomas, vozes e ficheiros MP3 suportados.',
           headline: 'Smart Rosary Audio',
@@ -681,6 +699,13 @@
         const minutes = Math.floor(rounded / 60);
         const rest = String(rounded % 60).padStart(2, '0');
         return `${minutes}:${rest}`;
+      }
+
+      function formatEncoding(encoding, dict) {
+        if (!encoding) return '';
+        const number = new Intl.NumberFormat(state.uiLanguage, { maximumFractionDigits: 1 });
+        const channels = encoding.channels === 1 ? dict.mono : dict.stereo;
+        return `${encoding.codec.toUpperCase()} · ${number.format(encoding.bitRate / 1000)} kb/s · ${number.format(encoding.sampleRate / 1000)} kHz · ${channels}`;
       }
 
       function getSelection() {
@@ -851,6 +876,7 @@
             <div>
               <audio controls preload="metadata" src="${encodeURI(clip.file)}" data-bytes="${clip.bytes}"></audio>
               <p class="clip-meta">${formatBytes(clip.bytes)}</p>
+              ${clip.encoding ? `<p class="clip-meta clip-encoding" aria-label="${escapeHtml(dict.encodingLabel)}">${escapeHtml(formatEncoding(clip.encoding, dict))}</p>` : ''}
             </div>
           </article>
         `;

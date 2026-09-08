@@ -411,7 +411,16 @@ node --test tests/*.test.mjs
 The repository includes a static GitHub Pages preview at `index.html`. It uses
 the same visual style as the SmartRosary landing page and lets visitors select a
 supported language, choose a voice variant, browse every generated MP3, and play
-clips in the browser.
+clips in the browser. Every clip shows its MP3 encoding: bitrate, sample rate,
+and mono/stereo channels. These values are read from the actual preview file;
+for variable-bitrate MP3s, the bitrate is the stream average. Device packages
+may use different encoding, as described under Firmware Packaging.
+
+The Pages data builder requires `ffprobe`, included with `ffmpeg`
+(`brew install ffmpeg` on macOS). CI installs it before building the site.
+Each clip in `audio-data.json` has an `encoding` object with `codec`, `bitRate`
+(bits per second), `sampleRate` (Hz), and `channels`. Missing or invalid encoding
+metadata fails the build instead of publishing guessed values.
 
 Build the preview data from the committed MP3 folders:
 
