@@ -164,3 +164,12 @@ html[data-site] body header.sr-mast .sr-burger { order:-2 }
 html[data-site] body header.sr-mast :is(.header-controls,.sr-tools,.selector-row,.lang) #sr-mode {order:-1}
 html[data-site] body header.sr-mast .toolbar-top button {box-sizing:border-box;height:42px}
 html[data-site] body header.sr-mast a.sr-home {justify-self:start}
+
+html[data-site] main .hero {min-height:114px; box-sizing:border-box}
+html[data-site] main .hero h1 {margin:0; overflow-wrap:anywhere}
+html[data-site] main .sr-intro, html[data-site] main .card > .lead {
+  margin:16px 0; border:1px solid var(--sr-line); padding:16px 20px;
+  border-radius:14px; background:var(--sr-card); line-height:1.6; max-width:none;
+}
+html[data-site] main .sr-intro .lead {max-width:76ch; margin:0}
+html[data-site] main .sr-intro .summary {margin-top:14px; background:none; padding:0}
