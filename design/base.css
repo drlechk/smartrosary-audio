@@ -79,8 +79,35 @@ html[data-site] main :is(.hero,.card>.hero){text-align:left;justify-content:flex
 html[data-site] main .hero-icon{display:none}
 html[data-site] body :is(.clip,.clip-card,.summary,.panel,.tools,.panel-box,.item,.entry,.field,.metadata,.preview-card,.platform,.changelog,.release,.download-box,.app-card,.summary-card){background:var(--sr-card);color:var(--sr-ink);border-color:var(--sr-line)}
 html[data-site] body :is(.muted,.lead,.clip-text,.clip-title,.clip-meta,.clip-code,.clip-details,.pill,.hint,.field label,.summary strong,.summary span,.summary small,.card p,.panel p){color:var(--sr-muted)}
-html[data-site] body .hero .lead{max-width:620px;background:var(--sr-card);border-radius:9px;padding:8px 12px}
+
 html[data-site] body .panel .hero .summary{border-radius:12px}
 html[data-site] body .card a.btn.primary{background:var(--sr-blue);color:var(--sr-on)}
 html[data-site] body header label{color:var(--sr-muted)}
 html[data-site] .card h1{color:var(--sr-ink)}
+
+html[data-site] body .deploy-info { opacity:1; color:var(--sr-muted); }
+
+html[data-site] main .card>.hero { min-height:114px; margin:0 0 16px; }
+html[data-site] .hero h1 { margin:0; max-width:76%; }
+html[data-site] .card>.lead { max-width:72ch; line-height:1.55; }
+html[data-site] body .card :is(.tools,.field,.summary,.stat,.version-pill) {
+  background:transparent; border:0; box-shadow:none; padding:0; min-width:0;
+}
+html[data-site] body .card .tools { margin:22px 0; }
+html[data-site] body .summary .stat strong,html[data-site] body .summary .version-pill {
+  font:750 1.1rem/1.35 Manrope,system-ui,sans-serif; margin:0; color:var(--sr-ink); overflow-wrap:anywhere;
+}
+html[data-site] body .card .tools :is(select,input,button) { width:100%; min-height:44px; padding:8px 10px; }
+html[data-site] body .card .tools #textControl { background:var(--sr-soft); color:var(--sr-blue); }
+html[data-site] body .card .tools :is(select,input,button):focus-visible { outline:2px solid var(--sr-blue); outline-offset:2px; }
+html[data-site] .card .clip-sources a { color:var(--sr-blue); }
+@media(max-width:1050px){
+  html[data-site] .card .tools { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html[data-site] .tools .field:nth-child(3) { grid-column:1/-1; }
+  html[data-site] .card .summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+}
+@media(max-width:560px){
+  html[data-site] .card .tools { grid-template-columns:minmax(0,1fr); }
+  html[data-site] main .card>.hero { padding:18px; align-items:flex-start; min-height:140px; }
+  html[data-site] main .hero h1 { font-size:28px; }
+}
