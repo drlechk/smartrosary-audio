@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html data-site="audio" lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -401,6 +401,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="design/base.css">
+  <script defer src="design/site.js"></script>
 </head>
 <body>
   <header>
@@ -409,6 +411,7 @@
       <span>Smart Rosary</span>
     </a>
     <div class="selector-row">
+        <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
       <label for="language" data-i18n="labelLanguage">Język strony:</label>
       <select id="language" aria-label="Język"></select>
     </div>

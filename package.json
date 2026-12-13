@@ -1,0 +1,17 @@
+{
+  "name": "smartrosary-audio",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "compile": "tsc && node scripts/compile.mjs",
+    "build": "tsc && node scripts/compile.mjs --check && node scripts/build-web.mjs",
+    "test": "node --test scripts/web.test.mjs && python3 -m unittest discover -s tests && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
+}

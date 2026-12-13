@@ -566,3 +566,20 @@ consumer's backend folders. It is not used by the submodule-based installer.
 `replace-for-audio.json` remains shared by both synthesis backends and is applied
 to mystery text after prefixes, before TTS. Reorganizing or packaging existing
 clips does not regenerate speech or reapply text replacements.
+
+## Web release
+
+Use Node.js 22 or newer and npm. Install FFmpeg including ffprobe and use Python 3 for the tests. The build reuses committed audio.
+
+```sh
+npm ci
+npm run build
+npm test
+python3 -m http.server 8080 --directory dist
+```
+
+Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-in browser entry for direct source hosting. The build checks that it matches and stages only public assets in `dist/`. The workflow runs on main pushes, v-prefixed tags, published releases and manual dispatch. GitHub Pages publishes the generated site.
+
+## License and credits
+
+Credit **SmartRosary and its contributors**. Noncommercial forks and changes are permitted with attribution. See [LICENSE](LICENSE) and [third-party credits and dependencies](README-LICENSES.md).
