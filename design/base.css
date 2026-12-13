@@ -173,3 +173,7 @@ html[data-site] main .sr-intro, html[data-site] main .card > .lead {
 }
 html[data-site] main .sr-intro .lead {max-width:76ch; margin:0}
 html[data-site] main .sr-intro .summary {margin-top:14px; background:none; padding:0}
+
+@media(max-width:930px) {
+  html[data-site] body > main {padding-top:24px}
+}
