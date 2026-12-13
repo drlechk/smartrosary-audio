@@ -5,7 +5,7 @@ audio LittleFS partition.
 
 [Open website](https://drlechk.github.io/smartrosary-audio/)
 
-The Smart Rosary logo opens the [dashboard](https://drlechk.github.io/smartrosary-dashboard/).
+The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
 ## Layout
 

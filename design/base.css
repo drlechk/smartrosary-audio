@@ -111,3 +111,56 @@ html[data-site] .card .clip-sources a { color:var(--sr-blue); }
   html[data-site] main .card>.hero { padding:18px; align-items:flex-start; min-height:140px; }
   html[data-site] main .hero h1 { font-size:28px; }
 }
+
+/* Common Smart Rosary masthead. The home link and tools use the same inset. */
+html[data-site] body header.sr-mast {
+  position:sticky; top:0; z-index:1000; box-sizing:border-box;
+  width:100%; min-height:67px; padding:12px max(4%,calc((100% - 1180px)/2));
+  flex-flow:row nowrap; align-items:center; justify-content:space-between; column-gap:12px; row-gap:0;
+  background:var(--sr-card); color:var(--sr-ink); border-bottom:1px solid var(--sr-line);
+}
+html[data-site] body header.sr-mast a.sr-home {
+  position:static; display:inline-flex; flex:none; align-items:center; gap:10px;
+  padding:0; margin:0; width:auto; height:42px; min-height:42px;
+  text-decoration:none; white-space:nowrap; font:800 22px/1.1 Manrope,system-ui,sans-serif;
+  letter-spacing:-.05em; color:var(--sr-ink); border:0; border-radius:8px;
+  box-shadow:none; background:none; transform:none;
+}
+html[data-site] body header.sr-mast a.sr-home img {
+  display:block; width:39px; height:39px; max-width:none; padding:0; margin:0; background:none;
+}
+html[data-site] body header.sr-mast a.sr-home:hover { color:var(--sr-blue) }
+html[data-site] body header.sr-mast :is(.header-controls,.sr-tools,.selector-row,.lang) {
+  display:flex; flex:none; flex-wrap:nowrap; align-items:center; justify-content:flex-end;
+  gap:10px; flex-direction:row; padding:0; margin:0; position:static; width:auto; transform:none;
+}
+html[data-site] body header.sr-mast :is(.header-controls,.sr-tools,.selector-row,.lang) > label {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}
+html[data-site] body header.sr-mast select.sr-language {
+  box-sizing:border-box; width:66px; min-width:0; max-width:none; height:42px;
+  border:1px solid var(--sr-line); border-radius:12px; padding:0 9px;
+  background:var(--sr-card); color:var(--sr-ink); font:700 14px Manrope,system-ui,sans-serif;
+  cursor:pointer; box-shadow:none;
+}
+html[data-site] body header.sr-mast #sr-mode {margin:0; position:static; flex:none}
+@media(max-width:740px) {
+  html[data-site] body header.sr-mast {padding:8px 2%; min-height:59px; column-gap:6px}
+  html[data-site] body header.sr-mast a.sr-home {font-size:18px; gap:7px}
+  html[data-site] body header.sr-mast a.sr-home img {width:32px; height:32px}
+  html[data-site] body header.sr-mast :is(.sr-tools,.selector-row,.lang,.header-controls) {gap:5px}
+  html[data-site] body header.sr-mast select.sr-language {width:56px; padding:0 5px}
+}
+@media(max-width:500px) {
+  html[data-site] body header.sr-mast a.sr-home {font-size:16px; gap:5px}
+  html[data-site] body header.sr-mast :is(#sr-mode,.sr-burger) {width:36px;min-width:36px}
+  html[data-site] body header.sr-mast select.sr-language {width:49px; padding:0 2px; font-size:13px}
+}
+@media(max-width:380px) {
+  html[data-site] body header.sr-mast a.sr-home {font-size:0; gap:0}
+}
+
+html[data-site] body header.sr-mast .sr-burger { order:-2 }
+html[data-site] body header.sr-mast :is(.header-controls,.sr-tools,.selector-row,.lang) #sr-mode {order:-1}
+html[data-site] body header.sr-mast .toolbar-top button {box-sizing:border-box;height:42px}
+html[data-site] body header.sr-mast a.sr-home {justify-self:start}
