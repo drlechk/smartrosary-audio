@@ -3,6 +3,10 @@
 Speech MP3 source and generated audio folders for the ESP32-S3 Smart Rosary
 audio LittleFS partition.
 
+[Open website](https://drlechk.github.io/smartrosary-audio/)
+
+The Smart Rosary logo opens the [dashboard](https://drlechk.github.io/smartrosary-dashboard/).
+
 ## Layout
 
 - `basic-prayer-texts.json` defines prayer texts and available TTS voice variants.
