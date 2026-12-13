@@ -61,7 +61,23 @@ html[data-site] body :is(footer,.page-footer,.footer,.deploy-info){color:var(--s
 html[data-site] .sr-tabs{width:min(1180px,94%);margin:16px auto;display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--sr-line);padding:4px 0}
 html[data-site] .sr-tabs :is(a,button){min-height:44px;display:inline-flex;align-items:center;padding:0 15px;text-decoration:none;font-size:14px;font-weight:700;color:var(--sr-muted);cursor:pointer}
 html[data-site] .sr-tabs a:is(:hover,[aria-current]){background:var(--sr-soft);color:var(--sr-blue);border-radius:10px}
-html[data-site] .sr-sky{background:var(--sr-sky) center/100% 100% no-repeat;color:var(--sr-ink);border-radius:16px}
+/* Crop the 1600 × 520 landscape at the right edge, keeping the church in view. */
+html[data-site] .sr-sky {color:var(--sr-ink); border-radius:16px}
+html[data-site] :is(.sr-sky, main .hero) {
+  position:relative; isolation:isolate; overflow:clip; background:var(--sr-page);
+}
+html[data-site] :is(.sr-sky, main .hero)::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  aspect-ratio:1600 / 520; height:165%; right:0; top:-37%;
+  background:var(--sr-sky) center/cover no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 43%);
+}
+@media (max-width:900px) {
+  html[data-site] :is(.sr-sky, main .hero)::before {height:130%; top:-19%}
+}
+@media (max-width:540px) {
+  html[data-site] :is(.sr-sky, main .hero)::before {height:100%; top:0}
+}
 html[data-site] :is(button,input,select,textarea){font-family:inherit}
 @media(max-width:760px){
   html[data-site] .sr-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
@@ -75,7 +91,7 @@ html[data-site] :is(button,input,select,textarea){font-family:inherit}
   html[data-site] body .card :is(button,.btn){white-space:normal;overflow-wrap:anywhere}
 }
 
-html[data-site] main :is(.hero,.card>.hero){text-align:left;justify-content:flex-start;background:var(--sr-sky) center/cover;padding:24px;border-radius:14px}
+html[data-site] main :is(.hero,.card>.hero){text-align:left;justify-content:flex-start;padding:24px;border-radius:14px}
 html[data-site] main .hero-icon{display:none}
 html[data-site] body :is(.clip,.clip-card,.summary,.panel,.tools,.panel-box,.item,.entry,.field,.metadata,.preview-card,.platform,.changelog,.release,.download-box,.app-card,.summary-card){background:var(--sr-card);color:var(--sr-ink);border-color:var(--sr-line)}
 html[data-site] body :is(.muted,.lead,.clip-text,.clip-title,.clip-meta,.clip-code,.clip-details,.pill,.hint,.field label,.summary strong,.summary span,.summary small,.card p,.panel p){color:var(--sr-muted)}
