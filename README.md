@@ -5,6 +5,8 @@ audio LittleFS partition.
 
 [Open website](https://drlechk.github.io/smartrosary-audio/)
 
+☕ Enjoying Smart Rosary? [Buy me a coffee](https://buymeacoffee.com/drlechk) to support the project.
+
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
 ## Layout
