@@ -453,7 +453,8 @@
   <footer>
     <span>© 2026 SmartRosary</span>
     <a href="https://github.com/drlechk/smartrosary-audio" target="_blank" rel="noopener">GitHub</a>
-    <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
+    <span class="sr-project-links"><a href="https://drlechk.github.io/smartrosary/pl.html">Smart Rosary</a><a href="https://drlechk.github.io/smartrosary/privacy-pl.html">Prywatność</a><a href="https://drlechk.github.io/smartrosary/about-pl.html">O nas</a></span>
+      <div id="deployInfo" class="deploy-info" aria-label="Ostatnie wdrożenie"></div>
   </footer>
 
   <script type="module">
@@ -828,7 +829,7 @@
         `;
       }
 
-      function renderClips() {
+      function renderClips(remember = false) {
         els.clipList.querySelectorAll('audio').forEach((audio) => audio.pause());
         syncSelectOptions();
         const language = getAudioLanguage();
@@ -846,10 +847,14 @@
         renderSummary(language, variant, clips);
         updateTextControl();
         updateUrl();
-        localStorage.setItem('smartrosaryAudioUiLanguage', state.uiLanguage);
-        localStorage.setItem('smartrosaryAudioLanguage', state.audioLanguage);
-        localStorage.setItem('smartrosaryAudioVoice', state.voice);
-        localStorage.setItem('smartrosaryAudioBackend', state.backend);
+        if (remember) {
+          try {
+            localStorage.setItem('smartrosaryAudioUiLanguage', state.uiLanguage);
+            localStorage.setItem('smartrosaryAudioLanguage', state.audioLanguage);
+            localStorage.setItem('smartrosaryAudioVoice', state.voice);
+            localStorage.setItem('smartrosaryAudioBackend', state.backend);
+          } catch { /* Playback also works without persistent preferences. */ }
+        }
 
         if (!clips.length) {
           els.clipList.innerHTML = `<div class="empty">${escapeHtml(dict.noMatches)}</div>`;
@@ -890,26 +895,26 @@
 
       function setUiLanguage(value) {
         state.uiLanguage = strings[value] ? value : DEFAULT_LANGUAGE;
-        renderClips();
+        renderClips(true);
       }
 
       function setAudioLanguage(value) {
         state.audioLanguage = value;
         const language = getAudioLanguage();
         state.voice = getVariant(language).id;
-        renderClips();
+        renderClips(true);
       }
 
       function bindEvents() {
         els.backendControl.addEventListener('change', (event) => {
           state.backend = event.target.value;
-          renderClips();
+          renderClips(true);
         });
         els.language.addEventListener('change', (event) => setUiLanguage(event.target.value));
         els.languageControl.addEventListener('change', (event) => setAudioLanguage(event.target.value));
         els.voiceControl.addEventListener('change', (event) => {
           state.voice = event.target.value;
-          renderClips();
+          renderClips(true);
         });
         els.search.addEventListener('input', (event) => {
           state.query = event.target.value;
