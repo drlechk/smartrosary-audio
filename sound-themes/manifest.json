@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "sampleRate": 24000,
+  "defaultTheme": 2,
+  "themes": [
+    {
+      "id": 0,
+      "names": {
+        "de": "Kapellenglocke",
+        "en": "Chapel bell",
+        "pl": "Dzwon kaplicy",
+        "fr": "Cloche de chapelle",
+        "es": "Campana de capilla",
+        "pt": "Sino da capela",
+        "it": "Campana della cappella"
+      },
+      "start": "kapellenglocke/start.wav",
+      "small": "kapellenglocke/small.wav",
+      "large": "kapellenglocke/large.wav",
+      "preview": "kapellenglocke/preview.wav"
+    },
+    {
+      "id": 1,
+      "names": {
+        "de": "Olivenholz",
+        "en": "Olive wood",
+        "pl": "Drewno oliwne",
+        "fr": "Bois d’olivier",
+        "es": "Madera de olivo",
+        "pt": "Madeira de oliveira",
+        "it": "Legno d’ulivo"
+      },
+      "start": "olivenholz/start.wav",
+      "small": "olivenholz/small.wav",
+      "large": "olivenholz/large.wav",
+      "preview": "olivenholz/preview.wav"
+    },
+    {
+      "id": 2,
+      "names": {
+        "de": "Abendlicht",
+        "en": "Evening light",
+        "pl": "Światło wieczoru",
+        "fr": "Lumière du soir",
+        "es": "Luz del atardecer",
+        "pt": "Luz da tarde",
+        "it": "Luce della sera"
+      },
+      "start": "abendlicht/start.wav",
+      "small": "abendlicht/small.wav",
+      "large": "abendlicht/large.wav",
+      "preview": "abendlicht/preview.wav"
+    },
+    {
+      "id": 3,
+      "names": {
+        "de": "Morgenstern",
+        "en": "Morning star",
+        "pl": "Gwiazda poranna",
+        "fr": "Étoile du matin",
+        "es": "Estrella de la mañana",
+        "pt": "Estrela da manhã",
+        "it": "Stella del mattino"
+      },
+      "start": "morgenstern/start.wav",
+      "small": "morgenstern/small.wav",
+      "large": "morgenstern/large.wav",
+      "preview": "morgenstern/preview.wav"
+    },
+    {
+      "id": 4,
+      "names": {
+        "de": "Klosterharfe",
+        "en": "Cloister harp",
+        "pl": "Harfa klasztorna",
+        "fr": "Harpe du cloître",
+        "es": "Arpa del claustro",
+        "pt": "Harpa do claustro",
+        "it": "Arpa del chiostro"
+      },
+      "start": "klosterharfe/start.wav",
+      "small": "klosterharfe/small.wav",
+      "large": "klosterharfe/large.wav",
+      "preview": "klosterharfe/preview.wav"
+    },
+    {
+      "id": 5,
+      "names": {
+        "de": "Friedensklang",
+        "en": "Sound of peace",
+        "pl": "Dźwięk pokoju",
+        "fr": "Son de la paix",
+        "es": "Sonido de paz",
+        "pt": "Som da paz",
+        "it": "Suono della pace"
+      },
+      "start": "friedensklang/start.wav",
+      "small": "friedensklang/small.wav",
+      "large": "friedensklang/large.wav",
+      "preview": "friedensklang/preview.wav"
+    },
+    {
+      "id": 6,
+      "names": {
+        "de": "Domorgel",
+        "en": "Cathedral organ",
+        "pl": "Organy katedralne",
+        "fr": "Orgue de cathédrale",
+        "es": "Órgano de catedral",
+        "pt": "Órgão da catedral",
+        "it": "Organo della cattedrale"
+      },
+      "start": "domorgel/start.wav",
+      "small": "domorgel/small.wav",
+      "large": "domorgel/large.wav",
+      "preview": "domorgel/preview.wav"
+    },
+    {
+      "id": 7,
+      "names": {
+        "de": "Quelle",
+        "en": "Spring",
+        "pl": "Źródło",
+        "fr": "Source",
+        "es": "Manantial",
+        "pt": "Nascente",
+        "it": "Sorgente"
+      },
+      "start": "quelle/start.wav",
+      "small": "quelle/small.wav",
+      "large": "quelle/large.wav",
+      "preview": "quelle/preview.wav"
+    },
+    {
+      "id": 8,
+      "names": {
+        "de": "Pilgerstab",
+        "en": "Pilgrim’s staff",
+        "pl": "Kostur pielgrzyma",
+        "fr": "Bâton du pèlerin",
+        "es": "Bastón del peregrino",
+        "pt": "Cajado do peregrino",
+        "it": "Bastone del pellegrino"
+      },
+      "start": "pilgerstab/start.wav",
+      "small": "pilgerstab/small.wav",
+      "large": "pilgerstab/large.wav",
+      "preview": "pilgerstab/preview.wav"
+    },
+    {
+      "id": 9,
+      "names": {
+        "de": "Vesperflöte",
+        "en": "Vespers flute",
+        "pl": "Flet nieszporny",
+        "fr": "Flûte des vêpres",
+        "es": "Flauta de vísperas",
+        "pt": "Flauta de vésperas",
+        "it": "Flauto dei vespri"
+      },
+      "start": "vesperfloete/start.wav",
+      "small": "vesperfloete/small.wav",
+      "large": "vesperfloete/large.wav",
+      "preview": "vesperfloete/preview.wav"
+    },
+    {
+      "id": 10,
+      "names": {
+        "de": "Angelus",
+        "en": "Angelus",
+        "pl": "Anioł Pański",
+        "fr": "Angélus",
+        "es": "Ángelus",
+        "pt": "Angelus",
+        "it": "Angelus"
+      },
+      "start": "angelus/start.wav",
+      "small": "angelus/small.wav",
+      "large": "angelus/large.wav",
+      "preview": "angelus/preview.wav"
+    },
+    {
+      "id": 11,
+      "names": {
+        "de": "Psalterium",
+        "en": "Psaltery",
+        "pl": "Psałterium",
+        "fr": "Psaltérion",
+        "es": "Salterio",
+        "pt": "Saltério",
+        "it": "Salterio"
+      },
+      "start": "psalterium/start.wav",
+      "small": "psalterium/small.wav",
+      "large": "psalterium/large.wav",
+      "preview": "psalterium/preview.wav"
+    }
+  ]
+}

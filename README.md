@@ -1,7 +1,6 @@
 # Smart Rosary Audio
 
-Speech MP3 source and generated audio folders for the ESP32-S3 Smart Rosary
-audio LittleFS partition.
+Speech packages for the Smart Rosary audio partition and sound themes for the firmware of models with a speaker.
 
 [Open website](https://drlechk.github.io/smartrosary-audio/)
 
@@ -36,6 +35,33 @@ paths on the device are generic root paths such as `/010.mp3` and `/020.mp3`.
 Raw Chatterbox outputs are kept outside those packageable folders under
 `raw/chatterbox/<voice-variant>/`, for example `raw/chatterbox/en-seraphina/010.mp3`, so they can be
 inspected and reused for another cleanup pass without calling Chatterbox again.
+
+## Sound themes
+
+The firmware build reads the [sound manifest](sound-themes/manifest.json) from
+its pinned audio submodule. Each theme has three mono 16-bit PCM WAV files at
+24 kHz. The preview plays the startup cue, two small beads and one large bead.
+Only the three separate cues go into the firmware. Changing voices or uploading
+a LittleFS image leaves them intact. Rebuild and install firmware to update them.
+
+The numeric IDs also identify saved preferences and BLE selections. Append new
+IDs in order and keep existing IDs stable. Update the localized names in both
+clients when adding a theme. The default is **Abendlicht** (ID 2).
+
+| ID | Listen | English name |
+| --- | --- | --- |
+| 0 | [Kapellenglocke](sound-themes/kapellenglocke/preview.wav) | Chapel bell |
+| 1 | [Olivenholz](sound-themes/olivenholz/preview.wav) | Olive wood |
+| 2 | [Abendlicht](sound-themes/abendlicht/preview.wav) | Evening light |
+| 3 | [Morgenstern](sound-themes/morgenstern/preview.wav) | Morning star |
+| 4 | [Klosterharfe](sound-themes/klosterharfe/preview.wav) | Cloister harp |
+| 5 | [Friedensklang](sound-themes/friedensklang/preview.wav) | Sound of peace |
+| 6 | [Domorgel](sound-themes/domorgel/preview.wav) | Cathedral organ |
+| 7 | [Quelle](sound-themes/quelle/preview.wav) | Spring |
+| 8 | [Pilgerstab](sound-themes/pilgerstab/preview.wav) | Pilgrim’s staff |
+| 9 | [Vesperflöte](sound-themes/vesperfloete/preview.wav) | Vespers flute |
+| 10 | [Angelus](sound-themes/angelus/preview.wav) | Angelus |
+| 11 | [Psalterium](sound-themes/psalterium/preview.wav) | Psaltery |
 
 ## Clip Map
 
