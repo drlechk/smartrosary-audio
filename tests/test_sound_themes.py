@@ -31,3 +31,15 @@ class SoundThemesTest(unittest.TestCase):
             for role in ('start','small','large'):
                 self.assertIn(clips[role], clips['preview'], theme[role])
         self.assertEqual(used, set(root.rglob('*.wav')))
+
+    def test_device_files(self):
+        import struct
+        from sound_themes import catalog, pack
+        root = Path(__file__).resolve().parents[1] / 'sound-themes'
+        data = catalog(root)
+        self.assertEqual(data['preselected'], [0, 1, 2])
+        for theme in data['themes']:
+            payload = pack(root, theme)
+            magic, *frames = struct.unpack('<4sIII', payload[:16])
+            self.assertEqual(magic, b'SRT1')
+            self.assertEqual(len(payload), 16 + sum((n+1)//2 for n in frames))

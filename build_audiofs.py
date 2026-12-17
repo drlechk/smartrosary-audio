@@ -224,6 +224,7 @@ def build_audiofs(
     block_size: int,
     littlefs_version: str,
     metadata=None,
+    themes=None,
 ) -> tuple[int, int]:
     if not source_dir.is_dir():
         raise FileNotFoundError(f"audio source directory not found: {source_dir}")
@@ -250,6 +251,10 @@ def build_audiofs(
     fs.mount()
 
     file_count, skipped_count = add_source_tree(fs, source_dir, metadata)
+
+    if themes:
+        from sound_themes import install
+        file_count += install(fs, *themes)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_bytes(fs.context.buffer)
@@ -298,6 +303,7 @@ def main() -> int:
     )
     parser.add_argument("--backend", choices=BACKENDS, default=None,
                         help="Audio set (default: chatterbox, or inferred from -omnivoice ID)")
+    parser.add_argument("--themes", help="Include sound themes (default or comma-separated numeric IDs)")
     args = parser.parse_args()
 
     repo_root = args.root.resolve()
@@ -330,6 +336,7 @@ def main() -> int:
                 block_size=args.block_size,
                 littlefs_version=args.littlefs_version,
                 metadata=metadata,
+                themes=(repo_root / "sound-themes", args.themes) if args.themes else None,
             )
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"build failed: {exc}", file=sys.stderr)

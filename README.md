@@ -1,6 +1,6 @@
 # Smart Rosary Audio
 
-Speech packages for the Smart Rosary audio partition and sound themes for the firmware of models with a speaker.
+Speech packages for the Smart Rosary audio partition and sound themes for models with a speaker.
 
 [Open website](https://drlechk.github.io/smartrosary-audio/)
 
@@ -38,11 +38,18 @@ inspected and reused for another cleanup pass without calling Chatterbox again.
 
 ## Sound themes
 
-The firmware build reads the [sound manifest](sound-themes/manifest.json) from
-its pinned audio submodule. Each theme has three mono 16-bit PCM WAV files at
-24 kHz. The preview plays the startup cue, two small beads and one large bead.
-Only the three separate cues go into the firmware. Changing voices or uploading
-a LittleFS image leaves them intact. Rebuild and install firmware to update them.
+The audio image builder reads the [sound manifest](sound-themes/manifest.json).
+Each theme has three mono 16-bit PCM WAV files at 24 kHz. The preview plays
+the startup cue, two small beads and one large bead. The firmware build uses
+only catalog metadata and decoder tables. The sounds live with the voice in
+the existing audio partition. Installing an audio image replaces both.
+
+Use `python3 build_audiofs.py pl-seraphina --themes default` for the three
+presets, or `--themes 2,6,9` for a custom selection. Omitting the option
+retains voice-only packaging. Each `toneNN.bin` starts with ASCII `SRT1`
+and three little-endian uint32 frame counts (start, small, large), followed
+by three byte-aligned IMA ADPCM streams at 24 kHz, low nibble first. Reset
+the predictor and step index to zero before each cue.
 
 The numeric IDs also identify saved preferences and BLE selections. Append new
 IDs in order and keep existing IDs stable. Update the localized names in both

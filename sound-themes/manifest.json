@@ -2,6 +2,7 @@
   "version": 1,
   "sampleRate": 24000,
   "defaultTheme": 2,
+  "preselected": [0, 1, 2],
   "themes": [
     {
       "id": 0,
