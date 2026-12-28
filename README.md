@@ -515,7 +515,7 @@ The firmware repo selects the audio directory with `custom_audio_backend` and
 `platformio.ini`.
 
 ```ini
-custom_audio_data_dir = /Users/lech/Projects/smartrosary-audio
+custom_audio_data_dir = /Users/lech/Projects/smartrosary/smartrosary-audio
 custom_audio_backend = omnivoice
 custom_audio_language = en-seraphina
 ```
